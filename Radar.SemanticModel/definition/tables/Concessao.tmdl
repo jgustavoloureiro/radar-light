@@ -1,0 +1,84 @@
+table Concessao
+
+	column Momento
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Momento
+
+	column Instante
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Instante
+
+	column Total
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Total
+
+	column LimiteInferior
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: LimiteInferior
+
+	column Acima24h
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Acima24h
+
+	column Acima48h
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Acima48h
+
+	column Leitura
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Leitura
+
+	column Fonte
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Fonte
+
+	/// Total exato no horário • Fontes públicas
+	measure 'Total exato no horário' =
+			IF(HASONEVALUE('Concessao'[Instante]), MAX('Concessao'[Total]))
+		formatString: #,0
+		displayFolder: Fontes públicas
+
+	/// Mais de 24 h • Fontes públicas
+	measure 'Mais de 24 h' =
+			MAXX(TOPN(1, 'Concessao', 'Concessao'[Instante], DESC), 'Concessao'[Acima24h])
+		formatString: #,0
+		displayFolder: Fontes públicas
+
+	/// Mais de 48 h • Fontes públicas
+	measure 'Mais de 48 h' =
+			MAXX(TOPN(1, 'Concessao', 'Concessao'[Instante], DESC), 'Concessao'[Acima48h])
+		formatString: #,0
+		displayFolder: Fontes públicas
+
+	/// Fração acima de 48 h • Fontes públicas
+	measure 'Fração acima de 48 h' =
+			DIVIDE([Mais de 48 h], [Mais de 24 h])
+		formatString: 0.00%
+		displayFolder: Fontes públicas
+
+	partition Concessao = m
+		mode: import
+		source =
+			let
+			    Arquivo = Binary.FromText(Text.Combine({
+			            "TW9tZW50byxJbnN0YW50ZSxUb3RhbCxMaW1pdGVJbmZlcmlvcixBY2ltYTI0aCxBY2ltYTQ4aCxMZWl0dXJhLEZvbnRlCjI5LzEyIDA2OjA4LDIwMjYtMTItMjlUMDY6MDg6MDAtMDM6MDAsNDEyOTAsLCwsNDEuMjkwLDI3CjI5LzEyIDA5OjA4LDIwMjYtMTItMjlUMDk6MDg6MDAtMDM6MDAsNDQxMDAsLCwsNDQuMTAwLDExCjI5LzEyIDExOjM4LDIwMjYtMTItMjlUMTE6Mzg6MDAtMDM6MDAsNDE5MjEsLCwsNDEuOTIxLDI5CjI5LzEyIDIzOjA4LDIwMjYtMTItMjlUMjM6MDg6MDAtMDM6MDAsLDMzNDAwLDM4NDEsNjI3LE1haXMgZGUgMzMuNDAwLDM2Cg=="
+			        }), BinaryEncoding.Base64),
+			    Linhas = Csv.Document(Arquivo, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Cabecalho = Table.PromoteHeaders(Linhas, [PromoteAllScalars=true]),
+			    Limpo = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+			    Tipado = Table.TransformColumnTypes(Limpo, {{"Momento", type text}, {"Instante", type text}, {"Total", Int64.Type}, {"LimiteInferior", Int64.Type}, {"Acima24h", Int64.Type}, {"Acima48h", Int64.Type}, {"Leitura", type text}, {"Fonte", Int64.Type}}, "en-US")
+			in
+			    Tipado

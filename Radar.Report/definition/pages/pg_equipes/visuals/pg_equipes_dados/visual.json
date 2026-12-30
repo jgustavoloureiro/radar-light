@@ -1,0 +1,210 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "pg_equipes_dados",
+  "position": {
+    "x": 236,
+    "y": 444,
+    "z": 8000,
+    "height": 215,
+    "width": 1023,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cenarios"
+                    }
+                  },
+                  "Property": "Equipes"
+                }
+              },
+              "queryRef": "Cenarios.Equipes",
+              "nativeQueryRef": "Equipes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "Estrategia"
+                }
+              },
+              "queryRef": "Regras.Estrategia",
+              "nativeQueryRef": "Estrategia"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cenarios"
+                    }
+                  },
+                  "Property": "Impacto"
+                }
+              },
+              "queryRef": "Cenarios.Impacto",
+              "nativeQueryRef": "Impacto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cenarios"
+                    }
+                  },
+                  "Property": "Saldo6h"
+                }
+              },
+              "queryRef": "Cenarios.Saldo6h",
+              "nativeQueryRef": "Saldo6h"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cenarios"
+                    }
+                  },
+                  "Property": "Chegam24h"
+                }
+              },
+              "queryRef": "Cenarios.Chegam24h",
+              "nativeQueryRef": "Chegam24h"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cenarios"
+                    }
+                  },
+                  "Property": "EsperaP1"
+                }
+              },
+              "queryRef": "Cenarios.EsperaP1",
+              "nativeQueryRef": "EsperaP1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cenarios"
+                    }
+                  },
+                  "Property": "Fim"
+                }
+              },
+              "queryRef": "Cenarios.Fim",
+              "nativeQueryRef": "Fim"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Cenarios"
+                  }
+                },
+                "Property": "Equipes"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Impacto em UC-h, saldo após 6 h, UC com 24 h ou mais, tempo adicional de P1 e fim do turno em horas'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#004741'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

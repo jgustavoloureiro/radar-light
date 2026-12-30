@@ -1,0 +1,254 @@
+[
+  {
+    "id": 1,
+    "nome": "Correio Braziliense / Tupi",
+    "data": "27 dez 2026",
+    "nota": "Na manhã de domingo, a capital tinha 19.377 unidades sem energia às 8h38.",
+    "url": "https://www.correiobraziliense.com.br/economia/2026/12/amp/7560004-light-corre-contra-o-tempo-para-religar-energia-de-19-mil-clientes.html"
+  },
+  {
+    "id": 2,
+    "nome": "Agência Brasil",
+    "data": "27 dez 2026",
+    "nota": "Às 11h37, 25.799 unidades sem energia na capital. A reportagem contextualiza o alerta de calor e os riscos para a população.",
+    "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/milhares-de-cariocas-sofrem-quinto-dia-de-calor-extremo-sem-energia"
+  },
+  {
+    "id": 3,
+    "nome": "Folha de S.Paulo",
+    "data": "28 dez 2026",
+    "nota": "Por volta das 15h, 34.524 unidades sem luz na cidade. Duas interrupções em Copacabana e Ipanema respondiam por 59%. A reportagem informa também os grupos acima de 24 e 48 horas.",
+    "url": "https://www1.folha.uol.com.br/cotidiano/2026/12/cariocas-sofrem-com-falta-de-luz-e-agua-em-meio-a-onda-de-calor.shtml"
+  },
+  {
+    "id": 4,
+    "nome": "O Dia",
+    "data": "28 dez 2026",
+    "nota": "Às 21h08, 37.448 unidades sem luz em 1.668 ocorrências na capital. O jornal documentou relatos de novas quedas em Vila Valqueire e Manguinhos e descreveu o reforço anunciado pela Light.",
+    "url": "https://odia.ig.com.br/rio-de-janeiro/2026/12/7335482-calor-leva-a-75-mil-atendimentos-no-rio-virada-tera-28-c.html"
+  },
+  {
+    "id": 5,
+    "nome": "Correio da Manhã",
+    "data": "29 dez 2026",
+    "nota": "A capital registrou 36.738 unidades sem luz às 21h49 de segunda e 36.487 às 6h08 de terça. Neste último horário, o total na concessão era 41.290.",
+    "url": "https://www.cm.com.br/rio-de-janeiro/2026/12/amp/346684-mais-de-41-mil-clientes-da-light-estao-sem-luz-no-rj-as-vesperas-do-reveillon.html"
+  },
+  {
+    "id": 6,
+    "nome": "Defensoria Pública do RJ",
+    "data": "25 dez 2026",
+    "nota": "A Defensoria comunicou uma liminar sobre o restabelecimento e a informação à população no episódio do Natal. O prazo da decisão é específico daquele caso.",
+    "url": "https://defensoria.rj.def.br/noticia/detalhes/33251-Apos-acao-da-DPRJ-Justica-determina-que-Light-restabeleca-energia-em-ate-24-horas"
+  },
+  {
+    "id": 7,
+    "nome": "ANEEL",
+    "data": "REN 1.137/2025",
+    "nota": "O FAQ, em especial as seções 4 e 5, orienta sobre contingência, reconhecimento da interrupção, mensagens aos consumidores afetados e atualização das informações.",
+    "url": "https://www.gov.br/aneel/pt-br/acesso-a-informacao/perguntas-frequentes/faq-resolucao-normativa-no-1-137-2025/"
+  },
+  {
+    "id": 8,
+    "nome": "Light",
+    "data": "Mapa institucional",
+    "nota": "A distribuidora já oferece consulta de ocorrências. As leituras deste estudo foram compiladas das reportagens, sem conexão direta ao mapa.",
+    "url": "https://light.com.br/SitePages/MapaDeOcorrenciasEmergenciais.aspx"
+  },
+  {
+    "id": 9,
+    "nome": "O Dia",
+    "data": "28 dez 2026",
+    "nota": "Moradores de Vila Valqueire relataram interrupções repetidas e falta de retorno após abrir chamados. Os relatos motivam um teste com protocolos e registros técnicos.",
+    "url": "https://odia.ig.com.br/rio-de-janeiro/2026/12/amp/7335323-crise-de-energia-deixa-ao-menos-42-mil-imoveis-sem-luz-no-rio.html"
+  },
+  {
+    "id": 10,
+    "nome": "ANEEL",
+    "data": "31 jul 2026",
+    "nota": "A agência acompanhou a mobilização das distribuidoras após vendavais no estado. É outro tipo de evento para testar em uma etapa futura.",
+    "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/medidas-adotadas-pela-light-e-enel-rio-para-restabelecimento-da-energia-continuam-sendo-acompanhadas-pela-aneel"
+  },
+  {
+    "id": 11,
+    "nome": "Folha de S.Paulo",
+    "data": "29 dez 2026",
+    "nota": "Às 9h08, 38.680 UC na capital e 44.100 na concessão. Destas leituras, 1.154 UC da cidade superavam 48 horas. A Light relatou aumento de 140% no volume de ocorrências em relação à sua média.",
+    "url": "https://www1.folha.uol.com.br/cotidiano/2026/12/rio-amanhece-com-387-mil-clientes-sem-luz-a-dois-dias-do-reveillon.shtml"
+  },
+  {
+    "id": 12,
+    "nome": "Agência O Globo / Tribuna do Sertão",
+    "data": "29 dez 2026",
+    "nota": "A agência reportou que a Light tinha o maior total entre as distribuidoras no fim da tarde de 28/12, com 43.396 consumidores sem energia. O texto atribui o dado ao ONS. A classificação não foi reconstituída na base da ANEEL.",
+    "url": "https://www.tribunadosertao.com.br/rj-em-foco/2026/12/29/1054968-apagoes-em-meio-a-onda-de-calor-causam-prejuizos-no-rio-as-vesperas-do-reveillon"
+  },
+  {
+    "id": 13,
+    "nome": "Radar Jacarepaguá",
+    "data": "28 dez 2026",
+    "nota": "Leituras da manhã da capital e da área de concessão às 8h07 e 9h07.",
+    "url": "https://www.radarjacarepagua.com.br/noticias/defensoria-light-liminar-energia-calor-rio-jacarepagua-dezembro-2026"
+  },
+  {
+    "id": 14,
+    "nome": "Prefeitura do Rio / Riotur",
+    "data": "Réveillon em Dados 2026/27, p. 7",
+    "nota": "O estudo informa 979,1 mil turistas na virada anterior e estima 1,055 milhão para o período ampliado de 23/12/26 a 03/01/27. O fluxo do período é diferente de uma contagem simultânea.",
+    "url": "https://riotur.rio/wp-content/uploads/2026/11/REVEILLON-EM-DADOS_2026-2027.pdf#page=2"
+  },
+  {
+    "id": 15,
+    "nome": "Panrotas",
+    "data": "28 dez 2026",
+    "nota": "A reportagem registra ocupação de 88,59% para a noite da virada e valores por polo para o período de fim de ano.",
+    "url": "https://www.panrotas.com.br/mercado/destinos/2026/12/estado-do-rio-projeta-fim-de-ano-com-fluxo-recorde-de-visitantes_234739.html"
+  },
+  {
+    "id": 16,
+    "nome": "COR-Rio",
+    "data": "25 dez 2026",
+    "nota": "Máxima observada de 38,8 °C na estação Barra/Riocentro.",
+    "url": "https://cor.rio/noite-de-sexta-feira-25-12-sem-chuva-confira-a-previsao-para-os-proximos-dias/"
+  },
+  {
+    "id": 17,
+    "nome": "COR-Rio",
+    "data": "26 dez 2026",
+    "nota": "Máxima de 40 °C na estação Vila Militar.",
+    "url": "https://cor.rio/noite-de-sabado-26-12-com-tempo-estavel-e-sem-previsao-de-chuva-confira-os-proximos-dias/"
+  },
+  {
+    "id": 18,
+    "nome": "COR-Rio",
+    "data": "27 dez 2026",
+    "nota": "Máxima de 38,7 °C na Barra/Riocentro e índice de calor máximo de 46 °C. Calor 5 desde 23/12 às 17h35.",
+    "url": "https://cor.rio/municipio-permanece-em-calor-5-veja-a-lista-com-pontos-de-hidratacao-e-resfriamento-abertos-nesta-segunda-feira/"
+  },
+  {
+    "id": 19,
+    "nome": "COR-Rio",
+    "data": "28 dez 2026",
+    "nota": "A máxima observada na Vila Militar foi de 33,8 °C.",
+    "url": "https://cor.rio/noite-de-segunda-feira-28-12-tem-previsao-de-chuva-fraca-isolada-terca-sera-de-calor-e-sem-previsao-de-chuva/"
+  },
+  {
+    "id": 20,
+    "nome": "COR-Rio",
+    "data": "29 dez 2026",
+    "nota": "A cidade retornou ao Calor 4 às 7h15. A previsão da manhã para a máxima do dia foi de 37 °C.",
+    "url": "https://cor.rio/municipio-do-rio-retorna-ao-calor-4-nesta-terca-feira-dia-29-de-dezembro-de-2026/"
+  },
+  {
+    "id": 21,
+    "nome": "COR-Rio",
+    "data": "Previsão publicada em 28 dez 2026",
+    "nota": "O boletim de segunda previa máxima de até 40 °C para os dias 30 e 31.",
+    "url": "https://cor.rio/segunda-feira-tem-previsao-de-temperaturas-em-declinio-e-chuva-fraca-isolada-confira-os-detalhes/"
+  },
+  {
+    "id": 22,
+    "nome": "Weather and Climate Dynamics",
+    "data": "2025, figura 7c",
+    "nota": "O estudo identificou na cidade uma tendência de mais 0,27 dia por ano acima de 30 °C na primavera austral. O achado indica a importância de preparar a rede desde a primavera.",
+    "url": "https://wcd.copernicus.org/articles/6/1857/2025/wcd-6-1857-2025.html"
+  },
+  {
+    "id": 23,
+    "nome": "ANEEL",
+    "data": "02 jul 2026",
+    "nota": "A agência apresenta o Projeto Radar como instrumento de acompanhamento em tempo real.",
+    "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/projeto-radar-da-aneel-fortalece-monitoramento-e-gestao-das-interrupcoes-de-energia-no-brasil"
+  },
+  {
+    "id": 24,
+    "nome": "ANEEL",
+    "data": "Metadados de interrupções, 2026",
+    "nota": "Dicionário dos registros mensais. O código municipal identifica a localização do equipamento ou instalação, o que pede cuidado na comparação com consumidores por município.",
+    "url": "https://dadosabertos.aneel.gov.br/dataset/ccb25653-f07b-4f28-84c2-62a89d1f5a56/resource/6e5611de-948d-4473-b309-520d7523b762/download/dm-interrupcoes-de-energia-eletrica-nas-redes-de-distribuicao.pdf#page=1"
+  },
+  {
+    "id": 25,
+    "nome": "ANEEL • Radar",
+    "data": "Painel nacional",
+    "nota": "Link do painel interativo. A consulta histórica de 28/12 não pôde ser reproduzida. A posição nacional é atribuída exclusivamente à reportagem da fonte 12.",
+    "url": "https://portalrelatorios.aneel.gov.br/hubDistribuicao/monitoramentoInterrupcoesFornecimentoBrasil"
+  },
+  {
+    "id": 26,
+    "nome": "ANEEL • Dados Abertos",
+    "data": "Base mensal",
+    "nota": "Histórico das interrupções de distribuição. O conjunto pode ser usado para análises retrospectivas quando a competência estiver disponível.",
+    "url": "https://dadosabertos.aneel.gov.br/dataset/interrupcoes-de-energia-eletrica-nas-redes-de-distribuicao"
+  },
+  {
+    "id": 27,
+    "nome": "Relevos",
+    "data": "29 dez 2026",
+    "nota": "Saldos complementares de 28 e 29 de dezembro na capital e total da concessão às 6h08. A publicação alterna valor redondo e expressão aproximada para as 5h38 de 29/12.",
+    "url": "https://relevos.com.br/cidades/rio-imoveis-sem-luz-light-29-dezembro-calor/"
+  },
+  {
+    "id": 28,
+    "nome": "Brasil de Fato",
+    "data": "29 dez 2026",
+    "nota": "Por volta das 10h, 38.548 UC sem luz. Os grupos acima de 48 e 72 horas se sobrepõem.",
+    "url": "https://www.brasildefato.com.br/2026/12/29/falta-de-energia-afeta-385-mil-clientes-no-rio-em-meio-a-onda-de-calor-mais-de-mil-estao-ha-dois-dias-sem-luz/"
+  },
+  {
+    "id": 29,
+    "nome": "O Dia",
+    "data": "29 dez 2026",
+    "nota": "Às 11h38, 37.208 UC na cidade, 21.636 nos dois bairros somados e 41.921 na concessão.",
+    "url": "https://odia.ig.com.br/rio-de-janeiro/2026/12/7335578-mais-de-mil-clientes-estao-sem-energia-eletrica-no-rio-nesta-terca.html"
+  },
+  {
+    "id": 30,
+    "nome": "UOL",
+    "data": "29 dez 2026",
+    "nota": "Às 11h38, 1.665 ocorrências e 37.208 endereços afetados na capital. A fonte informa 1,39% do total.",
+    "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/29/rio-falta-de-energia-justica.ghtm"
+  },
+  {
+    "id": 31,
+    "nome": "ANEEL",
+    "data": "Continuidade • 2021",
+    "nota": "Tabela I. Posição, sigla, região e DGC de 29 distribuidoras acima de 400 mil UC. Posições empatadas mantidas.",
+    "url": "https://www.gov.br/aneel/pt-br/centrais-de-conteudos/relatorios-e-indicadores/distribuicao/ranking-de-continuidade/2021"
+  },
+  {
+    "id": 32,
+    "nome": "ANEEL",
+    "data": "Continuidade • 2022",
+    "nota": "Tabela I. Posição, sigla, região e DGC de 29 distribuidoras acima de 400 mil UC. Posições empatadas mantidas.",
+    "url": "https://www.gov.br/aneel/pt-br/centrais-de-conteudos/relatorios-e-indicadores/distribuicao/ranking-de-continuidade/2022"
+  },
+  {
+    "id": 33,
+    "nome": "ANEEL",
+    "data": "Continuidade • 2023",
+    "nota": "Tabela I. Posição, sigla, região e DGC de 29 distribuidoras acima de 400 mil UC. Posições empatadas mantidas.",
+    "url": "https://www.gov.br/aneel/pt-br/centrais-de-conteudos/relatorios-e-indicadores/distribuicao/ranking-de-continuidade/2023"
+  },
+  {
+    "id": 34,
+    "nome": "ANEEL",
+    "data": "Continuidade • 2024",
+    "nota": "Tabela I. Posição, sigla, região e DGC de 31 distribuidoras acima de 400 mil UC. Posições empatadas mantidas.",
+    "url": "https://www.gov.br/aneel/pt-br/centrais-de-conteudos/relatorios-e-indicadores/distribuicao/ranking-de-continuidade/2024"
+  },
+  {
+    "id": 35,
+    "nome": "ANEEL",
+    "data": "Continuidade • 2025",
+    "nota": "Tabela I. Posição, sigla, região e DGC de 33 distribuidoras acima de 400 mil UC. Posições empatadas mantidas.",
+    "url": "https://www.gov.br/aneel/pt-br/centrais-de-conteudos/relatorios-e-indicadores/distribuicao/ranking-de-continuidade/2025"
+  },
+  {
+    "id": 36,
+    "nome": "UOL",
+    "data": "30 dez 2026",
+    "nota": "Às 23h08 de 29/12, mais de 33,4 mil UC sem luz em toda a concessão. Das 3.841 acima de um dia, 627 superavam 48 horas. O total é um limite inferior.",
+    "url": "https://noticias.uol.com.br/cotidiano/ultimas-noticias/2026/12/30/apagao-no-rio-onda-de-calor.ghtm"
+  }
+]

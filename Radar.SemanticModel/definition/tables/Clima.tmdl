@@ -1,0 +1,60 @@
+table Clima
+
+	column Dia
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Dia
+
+	column Maxima
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: Maxima
+
+	column Tipo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Tipo
+
+	column Estacao
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Estacao
+
+	column Fonte
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Fonte
+
+	/// Máxima observada em °C • Fontes públicas
+	measure 'Máxima observada em °C' =
+			CALCULATE(MAX('Clima'[Maxima]), KEEPFILTERS('Clima'[Tipo] = "Observada"))
+		formatString: 0.0
+		displayFolder: Fontes públicas
+
+	/// Máxima prevista em °C • Fontes públicas
+	measure 'Máxima prevista em °C' =
+			CALCULATE(MAX('Clima'[Maxima]), KEEPFILTERS('Clima'[Tipo] = "Prevista"))
+		formatString: 0.0
+		displayFolder: Fontes públicas
+
+	/// Máxima por dia • Fontes públicas
+	measure 'Máxima por dia' =
+			SELECTEDVALUE('Clima'[Maxima])
+		formatString: 0.0
+		displayFolder: Fontes públicas
+
+	partition Clima = m
+		mode: import
+		source =
+			let
+			    Arquivo = Binary.FromText(Text.Combine({
+			            "RGlhLE1heGltYSxUaXBvLEVzdGFjYW8sRm9udGUKMjUvMTIsMzguOCxPYnNlcnZhZGEsQmFycmEgLyBSaW9jZW50cm8sMTYKMjYvMTIsNDAuMCxPYnNlcnZhZGEsVmlsYSBNaWxpdGFyLDE3CjI3LzEyLDM4LjcsT2JzZXJ2YWRhLEJhcnJhIC8gUmlvY2VudHJvLDE4CjI4LzEyLDMzLjgsT2JzZXJ2YWRhLFZpbGEgTWlsaXRhciwxOQoyOS8xMiwzNy4wLFByZXZpc3RhLENpZGFkZSwyMAozMC8xMiw0MC4wLFByZXZpc3RhLENpZGFkZSwyMQozMS8xMiw0MC4wLFByZXZpc3RhLENpZGFkZSwyMQo="
+			        }), BinaryEncoding.Base64),
+			    Linhas = Csv.Document(Arquivo, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Cabecalho = Table.PromoteHeaders(Linhas, [PromoteAllScalars=true]),
+			    Limpo = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+			    Tipado = Table.TransformColumnTypes(Limpo, {{"Dia", type text}, {"Maxima", type number}, {"Tipo", type text}, {"Estacao", type text}, {"Fonte", Int64.Type}}, "en-US")
+			in
+			    Tipado

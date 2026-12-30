@@ -1,0 +1,104 @@
+table Cenarios
+
+	column Equipes
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Equipes
+
+	column Regra
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Regra
+
+	column Impacto
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: Impacto
+
+	column Saldo6h
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Saldo6h
+
+	column Chegam24h
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Chegam24h
+
+	column EsperaP1
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: EsperaP1
+
+	column Fim
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: Fim
+
+	/// UC-h futuras • Simulação
+	measure 'UC-h futuras' =
+			SELECTEDVALUE('Cenarios'[Impacto])
+		formatString: 0.00
+		displayFolder: Simulação
+
+	/// Combinações • Simulação
+	measure 'Combinações' =
+			COUNTROWS('Cenarios')
+		formatString: #,0
+		displayFolder: Simulação
+
+	/// Equipes de referência • Simulação
+	measure 'Equipes de referência' =
+			SELECTEDVALUE('Cenarios'[Equipes], 5)
+		formatString: #,0
+		displayFolder: Simulação
+
+	/// Saldo misto em 6 h • Simulação
+	measure 'Saldo misto em 6 h' =
+			VAR NEquipes = [Equipes de referência] RETURN CALCULATE(MAX('Cenarios'[Saldo6h]), REMOVEFILTERS('Cenarios'), 'Cenarios'[Equipes] = NEquipes, 'Cenarios'[Regra] = "mista")
+		formatString: #,0
+		displayFolder: Simulação
+
+	/// UC-h da reserva mista • Simulação
+	measure 'UC-h da reserva mista' =
+			VAR NEquipes = [Equipes de referência] RETURN CALCULATE(MAX('Cenarios'[Impacto]), REMOVEFILTERS('Cenarios'), 'Cenarios'[Equipes] = NEquipes, 'Cenarios'[Regra] = "mista")
+		formatString: 0.00
+		displayFolder: Simulação
+
+	/// Espera P1 da reserva • Simulação
+	measure 'Espera P1 da reserva' =
+			VAR NEquipes = [Equipes de referência] RETURN CALCULATE(MAX('Cenarios'[EsperaP1]), REMOVEFILTERS('Cenarios'), 'Cenarios'[Equipes] = NEquipes, 'Cenarios'[Regra] = "mista")
+		formatString: 0.00
+		displayFolder: Simulação
+
+	/// UC-h por volume • Simulação
+	measure 'UC-h por volume' =
+			VAR NEquipes = [Equipes de referência] RETURN CALCULATE(MAX('Cenarios'[Impacto]), REMOVEFILTERS('Cenarios'), 'Cenarios'[Equipes] = NEquipes, 'Cenarios'[Regra] = "volume")
+		formatString: 0.00
+		displayFolder: Simulação
+
+	/// Variação da reserva • Simulação
+	measure 'Variação da reserva' =
+			DIVIDE([UC-h da reserva mista] - [UC-h por volume], [UC-h por volume])
+		formatString: 0.00%
+		displayFolder: Simulação
+
+	partition Cenarios = m
+		mode: import
+		source =
+			let
+			    Arquivo = Binary.FromText(Text.Combine({
+			            "RXF1aXBlcyxSZWdyYSxJbXBhY3RvLFNhbGRvNmgsQ2hlZ2FtMjRoLEVzcGVyYVAxLEZpbQoxLHZvbHVtZSwxMTQ3OTUuMCw1OTA1LDI2ODUsNDIuMjUsNDkuMAoxLG1pc3RhLDE1NTM2OS4wLDU5MDUsNTkwNSwxMS4yNSw0OS4wCjEscHJvcG9zdGEsMTk0MTk5LjAsNTkwNSw1OTA1LDExLjI1LDQ5LjAKMix2b2x1bWUsNjIwNDcuMCw0OTM1LDE4MzUsMjEuNzUsMjUuMAoyLG1pc3RhLDc0NTMwLjAsNDg5NSwyMzQwLDguMjUsMjYuMAoyLHByb3Bvc3RhLDEwMjYzNS4wLDU3MzgsMzY1NSw2LjUsMjYuMAozLHZvbHVtZSw0NDA5My4wLDI2ODUsMTE1OCwxNS4wLDE3LjAKMyxtaXN0YSw0ODM1OS4wLDQ1NTAsMTU4NSw4LjI1LDE4LjAKMyxwcm9wb3N0YSw3MTU4My4wLDU3MzgsMTE1OCw0LjUsMTguMAo0LHZvbHVtZSwzNTQ4NC4wLDE5MTMsODcxLDExLjUsMTMuMAo0LG1pc3RhLDM2OTYwLjAsMTg3Myw4NzEsNy43NSwxNC4wCjQscHJvcG9zdGEsNTU5MjcuMCw0Nzk1LDY2NywzLjc1LDE0LjAKNSx2b2x1bWUsMzA5NTQuMCwxOTEzLDg3MSw5LjI1LDExLjAKNSxtaXN0YSwzMTI3NS4wLDE0MTksNjY3LDcuMjUsMTEuMAo1LHByb3Bvc3RhLDQ4NDc3LjAsNDM4Myw2NjcsMy4yNSwxMS4wCjYsdm9sdW1lLDI3Nzg2LjAsMTE3Miw2NjcsOC41LDkuMAo2LG1pc3RhLDI4MTAyLjAsMTEzMiw2NjcsNy4wLDkuMAo2LHByb3Bvc3RhLDQxMjc1LjAsMzA2OCw2NjcsMi43NSw5LjAKNyx2b2x1bWUsMjYxOTguMCwzNTUsNjY3LDcuMCw4LjAKNyxtaXN0YSwyNTk3My4wLDkxMiw2NjcsNi4yNSw4LjAKNyxwcm9wb3N0YSwzNjI4OC4wLDMwNjgsNjY3LDIuNzUsOC4wCjgsdm9sdW1lLDI0Mzc2LjAsMjYwLDY2Nyw2Ljc1LDguMAo4LG1pc3RhLDI0NjM5LjAsNTA3LDY2Nyw2LjAsOC4wCjgscHJvcG9zdGEsMzM1NzIuMCwyMjkzLDY2NywyLjc1LDguMAo5LHZvbHVtZSwyMzMxMy4wLDY4LDY2Nyw1Ljc1LDcuMAo5LG1pc3RhLDIzNTI1LjAsNDQ4LDY2Nyw1LjUsNy4wCjkscHJvcG9zdGEsMzA4MzMuMCwyMjkzLDY2NywyLjc1LDcuMAoxMCx2b2x1bWUsMjI0ODQuMCwwLDY2Nyw1LjAsNi4wCjEwLG1pc3RhLDIyNzYzLjAsMzgwLDU3Miw1LjAsNy4wCjEwLHByb3Bvc3RhLDI5NjM1LjAsMTgyMCw2NjcsMi43NSw3LjAKMTEsdm9sdW1lLDIxODQyLjAsMCw1NzIsNS4wLDYuMAoxMSxtaXN0YSwyMTk3OC4wLDAsNTcyLDQuNzUsNi4wCjExLHByb3Bvc3RhLDI4NzA1LjAsMTgyMCw2NjcsMi43NSw3LjAKMTIsdm9sdW1lLDIxMzg2LjAsMCw1NzIsNC41LDUuMAoxMixtaXN0YSwyMTQxNC4wLDAsNTcyLDQuNSw2LjAKMTIscHJvcG9zdGEsMjY1NzcuMCwxODIwLDU3MiwyLjc1LDcuMAo="
+			        }), BinaryEncoding.Base64),
+			    Linhas = Csv.Document(Arquivo, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Cabecalho = Table.PromoteHeaders(Linhas, [PromoteAllScalars=true]),
+			    Limpo = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+			    Tipado = Table.TransformColumnTypes(Limpo, {{"Equipes", Int64.Type}, {"Regra", type text}, {"Impacto", type number}, {"Saldo6h", Int64.Type}, {"Chegam24h", Int64.Type}, {"EsperaP1", type number}, {"Fim", type number}}, "en-US")
+			in
+			    Tipado

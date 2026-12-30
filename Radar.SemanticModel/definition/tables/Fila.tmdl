@@ -1,0 +1,105 @@
+table Fila
+
+	column Codigo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Codigo
+
+	column Zona
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Zona
+
+	column Bairro
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Bairro
+
+	column UC
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: UC
+
+	column Espera
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Espera
+
+	column Essencial
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Essencial
+
+	column Repeticoes
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Repeticoes
+
+	column Duracao
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Duracao
+
+	column MinAviso
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: MinAviso
+
+	column Impedimento
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Impedimento
+
+	column Prioridade
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Prioridade
+
+	column Impacto
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Impacto
+
+	/// Casos simulados • Simulação
+	measure 'Casos simulados' =
+			COUNTROWS('Fila')
+		formatString: #,0
+		displayFolder: Simulação
+
+	/// UC na fila • Simulação
+	measure 'UC na fila' =
+			SUM('Fila'[UC])
+		formatString: #,0
+		displayFolder: Simulação
+
+	/// UC-h acumuladas • Simulação
+	measure 'UC-h acumuladas' =
+			SUM('Fila'[Impacto])
+		formatString: #,0
+		displayFolder: Simulação
+
+	/// Casos essenciais • Simulação
+	measure 'Casos essenciais' =
+			CALCULATE(COUNTROWS('Fila'), KEEPFILTERS('Fila'[Prioridade] = "P0")) + 0
+		formatString: #,0
+		displayFolder: Simulação
+
+	partition Fila = m
+		mode: import
+		source =
+			let
+			    Arquivo = Binary.FromText(Text.Combine({
+			            "Q29kaWdvLFpvbmEsQmFpcnJvLFVDLEVzcGVyYSxFc3NlbmNpYWwsUmVwZXRpY29lcyxEdXJhY2FvLE1pbkF2aXNvLEltcGVkaW1lbnRvLFByaW9yaWRhZGUsSW1wYWN0bwpTMDMsTm9ydGUsTWFuZ3Vpbmhvcyw4Niw5LFNhw7pkZSwzLDIsMjAsQWNlc3NvLFAwLDc3NApTMDksT2VzdGUsUHJhw6dhIFNlY2EsMTE1LDQsw4FndWEsMSwzLDEyLENvb3JkZW5hw6fDo28gZXh0ZXJuYSxQMCw0NjAKUzA2LE5vcnRlLEJlbmZpY2EsNDAsNTEsTmVuaHVtLDMsMiw2NSxBY2Vzc28sUDEsMjA0MApTMDIsT2VzdGUsU2FudGEgQ3J1eiw2OCw0MixOZW5odW0sMCwzLDM2LE1hdGVyaWFsLFAxLDI4NTYKUzExLE9lc3RlLFJlY3JlaW8sNTksMzIsTmVuaHVtLDAsMiwyMyxBY2Vzc28sUDEsMTg4OApTMDcsT2VzdGUsQ2FtcG8gR3JhbmRlLDMxMiwyOSxOZW5odW0sMSw0LDE0LE1hdGVyaWFsLFAxLDkwNDgKUzA1LFN1bCxMZW1lLDQyNywxNSxOZW5odW0sMiwzLDE5LE1hdGVyaWFsLFAyLDY0MDUKUzE3LE9lc3RlLEJhbmd1LDIwNCwxNyxOZW5odW0sMywyLDMzLEFjZXNzbyxQMiwzNDY4ClMxMCxOb3J0ZSxNYXJlY2hhbCBIZXJtZXMsMjg3LDE0LE5lbmh1bSwyLDMsMjcsTWF0ZXJpYWwsUDIsNDAxOApTMTQsT2VzdGUsVGFucXVlLDM4MCw2LE5lbmh1bSwzLDUsNyxDb29yZGVuYcOnw6NvIGV4dGVybmEsUDIsMjI4MApTMDQsT2VzdGUsVmlsYSBWYWxxdWVpcmUsMTI1LDMsTmVuaHVtLDQsMiw1MixEaWFnbsOzc3RpY28gcGVuZGVudGUsUDIsMzc1ClMwOCxTdWwsSXBhbmVtYSw5NzAsNixOZW5odW0sMCwyLDMxLERpYWduw7NzdGljbyBwZW5kZW50ZSxQMyw1ODIwClMwMSxTdWwsQ29wYWNhYmFuYSwxODIwLDUsTmVuaHVtLDEsNSw0NixEaWFnbsOzc3RpY28gcGVuZGVudGUsUDMsOTEwMApTMTIsU3VsLExhcmFuamVpcmFzLDM0NSwyLE5lbmh1bSwwLDEsNSxEaWFnbsOzc3RpY28gcGVuZGVudGUsUDMsNjkwClMxOCxOb3J0ZSxNw6lpZXIsNDMwLDEsTmVuaHVtLDAsMyw2LERpYWduw7NzdGljbyBwZW5kZW50ZSxQMyw0MzAKUzE2LE5vcnRlLEJvbnN1Y2Vzc28sMjUwLDgsTmVuaHVtLDEsMiwyNSxNYXRlcmlhbCxQMywyMDAwClMxNSxTdWwsTGVibG9uLDk1LDE5LE5lbmh1bSwwLDIsMzUsRGlhZ27Ds3N0aWNvIHBlbmRlbnRlLFAzLDE4MDUKUzEzLE5vcnRlLFRpanVjYSw5MywyMCxOZW5odW0sMSwzLDQyLE1hdGVyaWFsLFAzLDE4NjAK"
+			        }), BinaryEncoding.Base64),
+			    Linhas = Csv.Document(Arquivo, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Cabecalho = Table.PromoteHeaders(Linhas, [PromoteAllScalars=true]),
+			    Limpo = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+			    Tipado = Table.TransformColumnTypes(Limpo, {{"Codigo", type text}, {"Zona", type text}, {"Bairro", type text}, {"UC", Int64.Type}, {"Espera", Int64.Type}, {"Essencial", type text}, {"Repeticoes", Int64.Type}, {"Duracao", Int64.Type}, {"MinAviso", Int64.Type}, {"Impedimento", type text}, {"Prioridade", type text}, {"Impacto", Int64.Type}}, "en-US")
+			in
+			    Tipado

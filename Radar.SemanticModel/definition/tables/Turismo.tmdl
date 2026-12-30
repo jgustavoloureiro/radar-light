@@ -1,0 +1,55 @@
+table Turismo
+
+	column Virada
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Virada
+
+	column Visitantes
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Visitantes
+
+	column Tipo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Tipo
+
+	column Fonte
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Fonte
+
+	/// Turistas estimados • Fontes públicas
+	measure 'Turistas estimados' =
+			CALCULATE(MAX('Turismo'[Visitantes]), 'Turismo'[Virada] = "2026-2027")
+		formatString: #,0
+		displayFolder: Fontes públicas
+
+	/// Virada anterior • Fontes públicas
+	measure 'Virada anterior' =
+			CALCULATE(MAX('Turismo'[Visitantes]), 'Turismo'[Virada] = "2025-2026")
+		formatString: #,0
+		displayFolder: Fontes públicas
+
+	/// Variação das estimativas • Fontes públicas
+	measure 'Variação das estimativas' =
+			DIVIDE([Turistas estimados] - [Virada anterior], [Virada anterior])
+		formatString: 0.00%
+		displayFolder: Fontes públicas
+
+	partition Turismo = m
+		mode: import
+		source =
+			let
+			    Arquivo = Binary.FromText(Text.Combine({
+			            "VmlyYWRhLFZpc2l0YW50ZXMsVGlwbyxGb250ZQoyMDI1LTIwMjYsOTc5MTAwLEVzdGltYXRpdmEgYW50ZXJpb3IsMTQKMjAyNi0yMDI3LDEwNTUwMDAsUHJvamXDp8OjbyBhbXBsaWFkYSwxNAo="
+			        }), BinaryEncoding.Base64),
+			    Linhas = Csv.Document(Arquivo, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Cabecalho = Table.PromoteHeaders(Linhas, [PromoteAllScalars=true]),
+			    Limpo = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+			    Tipado = Table.TransformColumnTypes(Limpo, {{"Virada", type text}, {"Visitantes", Int64.Type}, {"Tipo", type text}, {"Fonte", Int64.Type}}, "en-US")
+			in
+			    Tipado

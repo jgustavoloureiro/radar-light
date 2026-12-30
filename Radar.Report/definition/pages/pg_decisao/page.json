@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "pg_decisao",
+  "displayName": "10  Critérios para testar a reserva",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

@@ -1,0 +1,224 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "pg_resumo_dados",
+  "position": {
+    "x": 236,
+    "y": 444,
+    "z": 8000,
+    "height": 215,
+    "width": 1023,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Capital"
+                    }
+                  },
+                  "Property": "Momento"
+                }
+              },
+              "queryRef": "Capital.Momento",
+              "nativeQueryRef": "Momento"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Capital"
+                    }
+                  },
+                  "Property": "UC"
+                }
+              },
+              "queryRef": "Capital.UC",
+              "nativeQueryRef": "UC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Capital"
+                    }
+                  },
+                  "Property": "Concessao"
+                }
+              },
+              "queryRef": "Capital.Concessao",
+              "nativeQueryRef": "Concessao"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Capital"
+                    }
+                  },
+                  "Property": "DoisBairros"
+                }
+              },
+              "queryRef": "Capital.DoisBairros",
+              "nativeQueryRef": "DoisBairros"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Capital"
+                    }
+                  },
+                  "Property": "Ocorrencias"
+                }
+              },
+              "queryRef": "Capital.Ocorrencias",
+              "nativeQueryRef": "Ocorrencias"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Capital"
+                    }
+                  },
+                  "Property": "Precisao"
+                }
+              },
+              "queryRef": "Capital.Precisao",
+              "nativeQueryRef": "Precisao"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Capital"
+                    }
+                  },
+                  "Property": "Veiculo"
+                }
+              },
+              "queryRef": "Capital.Veiculo",
+              "nativeQueryRef": "Veiculo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Capital"
+                    }
+                  },
+                  "Property": "Fonte"
+                }
+              },
+              "queryRef": "Capital.Fonte",
+              "nativeQueryRef": "Fonte"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Capital"
+                  }
+                },
+                "Property": "Momento"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Leituras da cidade e totais simultâneos disponíveis'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#004741'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

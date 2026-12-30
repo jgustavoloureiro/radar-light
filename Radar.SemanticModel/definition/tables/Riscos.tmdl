@@ -1,0 +1,207 @@
+table Riscos
+
+	column Codigo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Codigo
+
+	column Risco
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Risco
+
+	column P
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: P
+
+	column I
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: I
+
+	column Palvo
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Palvo
+
+	column Ialvo
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Ialvo
+
+	column G
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: G
+
+	column U
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: U
+
+	column T
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: T
+
+	column O
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: O
+
+	column D
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: D
+
+	column Exposicao
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Exposicao
+
+	column Residual
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Residual
+
+	column GUT
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: GUT
+
+	column NPR
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: NPR
+
+	column Dono
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Dono
+
+	column Acao
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Acao
+
+	column Prazo
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Prazo
+
+	column Horas
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Horas
+
+	column Tarifa
+		dataType: int64
+		formatString: R$ #,0
+		summarizeBy: none
+		sourceColumn: Tarifa
+
+	column Extras
+		dataType: int64
+		formatString: R$ #,0
+		summarizeBy: none
+		sourceColumn: Extras
+
+	column Custo
+		dataType: int64
+		formatString: R$ #,0
+		summarizeBy: none
+		sourceColumn: Custo
+
+	column Evidencia
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Evidencia
+
+	column Indicador
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Indicador
+
+	column Meta
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: none
+		sourceColumn: Meta
+
+	/// Itens do plano • Simulação
+	measure 'Itens do plano' =
+			COUNTROWS('Riscos')
+		formatString: #,0
+		displayFolder: Simulação
+
+	/// Maior GUT • Simulação
+	measure 'Maior GUT' =
+			MAX('Riscos'[GUT])
+		formatString: #,0
+		displayFolder: Simulação
+
+	/// Maior NPR • Simulação
+	measure 'Maior NPR' =
+			MAX('Riscos'[NPR])
+		formatString: #,0
+		displayFolder: Simulação
+
+	/// Risco inicial • Simulação
+	measure 'Risco inicial' =
+			MAX('Riscos'[Exposicao])
+		formatString: #,0
+		displayFolder: Simulação
+
+	/// Risco residual alvo • Simulação
+	measure 'Risco residual alvo' =
+			MAX('Riscos'[Residual])
+		formatString: #,0
+		displayFolder: Simulação
+
+	/// Custo do piloto • Simulação
+	measure 'Custo do piloto' =
+			SUMX('Riscos', 'Riscos'[Horas] * 'Riscos'[Tarifa] + 'Riscos'[Extras])
+		formatString: R$ #,0
+		displayFolder: Simulação
+
+	/// Horas previstas • Simulação
+	measure 'Horas previstas' =
+			SUM('Riscos'[Horas])
+		formatString: #,0
+		displayFolder: Simulação
+
+	/// Maior prazo em dias • Simulação
+	measure 'Maior prazo em dias' =
+			MAX('Riscos'[Prazo])
+		formatString: #,0
+		displayFolder: Simulação
+
+	partition Riscos = m
+		mode: import
+		source =
+			let
+			    Arquivo = Binary.FromText(Text.Combine({
+			            "Q29kaWdvLFJpc2NvLFAsSSxQYWx2byxJYWx2byxHLFUsVCxPLEQsRXhwb3NpY2FvLFJlc2lkdWFsLEdVVCxOUFIsRG9ubyxBY2FvLFByYXpvLEhvcmFzLFRhcmlmYSxFeHRyYXMsQ3VzdG8sRXZpZGVuY2lhLEluZGljYWRvcixNZXRhClIwMSxTb2JyZWNhcmdhIGVtIGRpYXMgZGUgY2Fsb3IsNCw1LDIsNSw1LDUsMyw0LDMsMjAsMTAsNzUsNjAsRW5nZW5oYXJpYSBkZSByZWRlLFJldmlzYXIgYSBjYXBhY2lkYWRlIGFudGVzIGRvcyBwaWNvcywxMCw4MCwxMjAsMjUwMCwxMjEwMCwiTGlzdGEgZGUgdHJlY2hvcyByZXZpc2FkYSwgZGVjaXPDo28gYXNzaW5hZGEgZSBvcmRlbSBkZSBzZXJ2acOnbyB2aW5jdWxhZGEuIixGYWxoYXMgZW0gZGlhcyBkZSBwaWNvIHBvciAxLjAwMCBVQywwLjE1ClIwMixTZXJ2acOnbyBlc3NlbmNpYWwgaW50ZXJyb21waWRvLDMsNSwyLDUsNSw1LDQsMyw0LDE1LDEwLDEwMCw2MCxDZW50cm8gZGUgb3BlcmHDp8OjbyxDb25maXJtYXIgY29udGluZ8OqbmNpYSBlIGNvbnRhdG8gcHJpb3JpdMOhcmlvLDEsMjQsMTMwLDUwMCwzNjIwLCJSZWdpc3RybyBkbyBjb250YXRvLCBob3JhLCByZXRvcm5vIGUgY29udGluZ8OqbmNpYSB2YWxpZGFkYS4iLE1pbnV0b3MgYXTDqSBhIGNvbmZpcm1hw6fDo28gZGUgY29udGluZ8OqbmNpYSwwLjIKUjAzLENhc29zIGxvbmdvcyBzZW0gcmVzcG9uc8OhdmVsLDUsNCwyLDQsNCw1LDUsNCwyLDIwLDgsMTAwLDMyLFN1cGVydmlzw6NvIGRlIHR1cm5vLFJlc2VydmFyIGNhcGFjaWRhZGUgcGFyYSBlc3BlcmFzIGxvbmdhcywzLDQ4LDExMCwxMjAwLDY0ODAsSGlzdMOzcmljbyBkZSBkZWNpc8O1ZXMgZSBjb21wYXJhw6fDo28gcG9yIHpvbmEgY29tIGUgc2VtIHJlc2VydmEuLEVwaXPDs2Rpb3MgYWNpbWEgZGUgMjRoICglKSwwLjIKUjA0LFF1ZWRhIGFww7NzIG8gcmVwYXJvLDQsNCwyLDMsNCw0LDUsNCw0LDE2LDYsODAsNjQsTWFudXRlbsOnw6NvLFRyYXRhciBhIGNhdXNhIGRhIHJlaW5jaWTDqm5jaWEsMTQsOTYsMTI1LDQyMDAsMTYyMDAsIkxhdWRvLCBjb3JyZcOnw6NvIGV4ZWN1dGFkYSBlIGFjb21wYW5oYW1lbnRvIGRlIGNvb3J0ZSBjb21wbGV0by4iLE5vdmEgcXVlZGEgZW0gNyBkaWFzICglKSwwLjE1ClIwNSxSZXRvcm5vIHBhcmNpYWwgaW52aXPDrXZlbCw0LDUsMiw0LDUsNSw1LDQsNSwyMCw4LDEyNSwxMDAsUXVhbGlkYWRlIG9wZXJhY2lvbmFsLEltcGVkaXIgYSBiYWl4YSBpbnRlZ3JhbCBzZW0gY29uY2lsaWHDp8Ojbyw1LDY0LDEzNSw5MDAsOTU0MCxBbW9zdHJhIHJlY29uY2lsaWFkYSBwb3IgdHJlY2hvIGUgdGVzdGUgZGUgYmFpeGEgaW5kZXZpZGEgYmxvcXVlYWRvLixCYWl4YXMgY29tIHNhbGRvIHBlbmRlbnRlICglKSwwLjI1ClIwNixCb2xldGltIGF0cmFzYWRvIG91IGltcHJlY2lzbyw1LDQsMiwzLDQsNSw0LDQsMywyMCw2LDgwLDQ4LEF0ZW5kaW1lbnRvLENvbnRyb2xhciBwcmF6b3MgZSBxdWFsaWRhZGUgZG9zIGF2aXNvcyw0LDQwLDEwMCwxMDAwLDUwMDAsIlRyaWxoYSBwb3IgY2FuYWwgY29tIGhvcsOhcmlvLCB2ZXJzw6NvLCBlbnRyZWdhIGUgdHJhdGFtZW50byBkYXMgZmFsaGFzLiIsQXZpc29zIGZvcmEgZG8gcHJhem8gKCUpLDAuMwpSMDcsTWF0ZXJpYWwgaW5kaXNwb27DrXZlbCw0LDMsMiwzLDMsNCw0LDMsMiwxMiw2LDQ4LDE4LExvZ8Otc3RpY2EsUHJlcGFyYXIgbWF0ZXJpYWlzIHBhcmEgb3MgdGlwb3MgZGUgZmFsaGEgbWFpcyBjb211bnMsMjEsNDgsOTUsMzUwMCw4MDYwLCJDb250cm9sZSBkZSBkaXNwb25pYmlsaWRhZGUsIHJlcXVpc2nDp8O1ZXMgYXRlbmRpZGFzIGUgY2Fzb3MgZGUgc2VndW5kYSB2aWFnZW0uIixTZWd1bmRhcyB2aWFnZW5zIHBvciBmYWx0YSBkZSBwZcOnYSAoJSksMC4xNQpSMDgsQ2h1dmEgZSBhY2Vzc28gaW5zZWd1cm8sMyw1LDIsNSw1LDUsMywzLDMsMTUsMTAsNzUsNDUsU2VndXJhbsOnYSBvcGVyYWNpb25hbCxWYWxpZGFyIGFjZXNzbyBhbnRlcyBkZSBkZXNsb2NhciwxLDIwLDEzMCw4MDAsMzQwMCxDb25maXJtYcOnw6NvIGRlIHNlZ3VyYW7Dp2EgZSByZWdpc3RybyBkZSBjYWRhIHJlcGxhbmVqYW1lbnRvIGF1dG9yaXphZG8uLE1pbnV0b3MgYXTDqSBvIHJlcGxhbmVqYW1lbnRvIHNlZ3VybywwLjE1ClIwOSxDaGFtYWRvcyBlbSBkdXBsaWNpZGFkZSw0LDMsMiwzLDMsMyw0LDMsMywxMiw2LDM2LDI3LERhZG9zIGUgVEksQ29uY2lsaWFyIHJlZ2lzdHJvcyBkZSB1bSBtZXNtbyBldmVudG8sMzAsODAsMTQwLDEyMDAsMTI0MDAsQW1vc3RyYSByZXZpc2FkYSBjb20gZXJyb3MgZGUgYWdydXBhbWVudG8gaWRlbnRpZmljYWRvcyBlIGNvcnJpZ2lkb3MuLE9yZGVucyBkdXBsaWNhZGFzIHBvciAxMDAgZXZlbnRvcywwLjIKUjEwLERhZG9zIGRlc2F0dWFsaXphZG9zLDMsNCwxLDQsNCw0LDQsMyw1LDEyLDQsNjQsNjAsUGxhdGFmb3JtYSBkZSBkYWRvcyxTaW5hbGl6YXIgcGVyZGEgZGUgYXR1YWxpemHDp8Ojbyw3LDUyLDE0NSw2MDAsODE0MCwiVGVzdGUgZGUgaW5kaXNwb25pYmlsaWRhZGUsIHJldG9ybm8gbWFudWFsIGUgcmVjb25jaWxpYcOnw6NvIGFww7NzIHJlY3VwZXJhw6fDo28uIixNaW51dG9zIGNvbSBkZWZhc2FnZW0gbsOjbyBzaW5hbGl6YWRhLDAuMwo="
+			        }), BinaryEncoding.Base64),
+			    Linhas = Csv.Document(Arquivo, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Cabecalho = Table.PromoteHeaders(Linhas, [PromoteAllScalars=true]),
+			    Limpo = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+			    Tipado = Table.TransformColumnTypes(Limpo, {{"Codigo", type text}, {"Risco", type text}, {"P", Int64.Type}, {"I", Int64.Type}, {"Palvo", Int64.Type}, {"Ialvo", Int64.Type}, {"G", Int64.Type}, {"U", Int64.Type}, {"T", Int64.Type}, {"O", Int64.Type}, {"D", Int64.Type}, {"Exposicao", Int64.Type}, {"Residual", Int64.Type}, {"GUT", Int64.Type}, {"NPR", Int64.Type}, {"Dono", type text}, {"Acao", type text}, {"Prazo", Int64.Type}, {"Horas", Int64.Type}, {"Tarifa", Int64.Type}, {"Extras", Int64.Type}, {"Custo", Int64.Type}, {"Evidencia", type text}, {"Indicador", type text}, {"Meta", type number}}, "en-US")
+			in
+			    Tipado

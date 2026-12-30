@@ -1,0 +1,210 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "pg_decisao_dados",
+  "position": {
+    "x": 236,
+    "y": 444,
+    "z": 8000,
+    "height": 215,
+    "width": 1023,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Teste"
+                    }
+                  },
+                  "Property": "Margem"
+                }
+              },
+              "queryRef": "Teste.Margem",
+              "nativeQueryRef": "Margem"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Teste"
+                    }
+                  },
+                  "Property": "Pares"
+                }
+              },
+              "queryRef": "Teste.Pares",
+              "nativeQueryRef": "Pares"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Teste"
+                    }
+                  },
+                  "Property": "Dentro"
+                }
+              },
+              "queryRef": "Teste.Dentro",
+              "nativeQueryRef": "Dentro"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Teste"
+                    }
+                  },
+                  "Property": "MenorSaldo"
+                }
+              },
+              "queryRef": "Teste.MenorSaldo",
+              "nativeQueryRef": "MenorSaldo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Teste"
+                    }
+                  },
+                  "Property": "SemPiora24h"
+                }
+              },
+              "queryRef": "Teste.SemPiora24h",
+              "nativeQueryRef": "SemPiora24h"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Teste"
+                    }
+                  },
+                  "Property": "Aprovacoes"
+                }
+              },
+              "queryRef": "Teste.Aprovacoes",
+              "nativeQueryRef": "Aprovacoes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Teste"
+                    }
+                  },
+                  "Property": "Taxa"
+                }
+              },
+              "queryRef": "Teste.Taxa",
+              "nativeQueryRef": "Taxa"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Teste"
+                  }
+                },
+                "Property": "Margem"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'300 rodadas pareadas com cinco equipes  •  só as aprovações cumprem os três critérios em conjunto'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#004741'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

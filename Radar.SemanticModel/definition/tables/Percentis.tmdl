@@ -1,0 +1,68 @@
+table Percentis
+
+	column Regra
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Regra
+
+	column Turnos
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Turnos
+
+	column ImpactoP50
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: ImpactoP50
+
+	column ImpactoP90
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: ImpactoP90
+
+	column SaldoP90
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: SaldoP90
+
+	column AntigosP90
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: AntigosP90
+
+	column FimP90
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: FimP90
+
+	/// Mediana de UC-h • Simulação
+	measure 'Mediana de UC-h' =
+			SELECTEDVALUE('Percentis'[ImpactoP50])
+		formatString: 0.00
+		displayFolder: Simulação
+
+	/// P90 de UC-h • Simulação
+	measure 'P90 de UC-h' =
+			SELECTEDVALUE('Percentis'[ImpactoP90])
+		formatString: 0.00
+		displayFolder: Simulação
+
+	partition Percentis = m
+		mode: import
+		source =
+			let
+			    Arquivo = Binary.FromText(Text.Combine({
+			            "UmVncmEsVHVybm9zLEltcGFjdG9QNTAsSW1wYWN0b1A5MCxTYWxkb1A5MCxBbnRpZ29zUDkwLEZpbVA5MAp2b2x1bWUsMzAwLDUwNDYxLjksNjUyMzUuNjUsNjczNywxMTU4LDE3Ljk2NwptaXN0YSwzMDAsNTIxNjEuMiw2NzM2MC4wMzMsNjcxOCwxMTU4LDE4LjQKcHJvcG9zdGEsMzAwLDc5OTIwLjM4MywxMDI1MjUuMSw4NjI0LDY2NywxOC45MTcK"
+			        }), BinaryEncoding.Base64),
+			    Linhas = Csv.Document(Arquivo, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Cabecalho = Table.PromoteHeaders(Linhas, [PromoteAllScalars=true]),
+			    Limpo = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+			    Tipado = Table.TransformColumnTypes(Limpo, {{"Regra", type text}, {"Turnos", Int64.Type}, {"ImpactoP50", type number}, {"ImpactoP90", type number}, {"SaldoP90", Int64.Type}, {"AntigosP90", Int64.Type}, {"FimP90", type number}}, "en-US")
+			in
+			    Tipado

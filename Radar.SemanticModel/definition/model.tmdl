@@ -1,0 +1,23 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+
+ref table Capital
+ref table Concessao
+ref table Bairros
+ref table Ranking
+ref table Historico
+ref table Clima
+ref table Hoteis
+ref table Turismo
+ref table Contexto
+ref table Fontes
+ref table Fila
+ref table Regras
+ref table Cenarios
+ref table Estresse
+ref table Percentis
+ref table Pares
+ref table Teste
+ref table Riscos

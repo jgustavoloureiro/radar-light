@@ -1,0 +1,148 @@
+table Capital
+
+	column Ordem
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Ordem
+
+	column Instante
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Instante
+
+	column Momento
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Momento
+
+	column Dia
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Dia
+
+	column Precisao
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Precisao
+
+	column UC
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: UC
+
+	column Acima24h
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Acima24h
+
+	column Acima48h
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Acima48h
+
+	column Acima72h
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Acima72h
+
+	column Ocorrencias
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Ocorrencias
+
+	column Concessao
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Concessao
+
+	column DoisBairros
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: DoisBairros
+
+	column Fonte
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Fonte
+
+	column Veiculo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Veiculo
+
+	column FonteTotal
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: FonteTotal
+
+	column FonteBairros
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: FonteBairros
+
+	column FonteEventos
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: FonteEventos
+
+	/// Último saldo da capital • Fontes públicas
+	measure 'Último saldo da capital' =
+			MAXX(TOPN(1, 'Capital', 'Capital'[Ordem], DESC), 'Capital'[UC])
+		formatString: #,0
+		displayFolder: Fontes públicas
+
+	/// Pico observado • Fontes públicas
+	measure 'Pico observado' =
+			MAX('Capital'[UC])
+		formatString: #,0
+		displayFolder: Fontes públicas
+
+	/// Variação desde o pico • Fontes públicas
+	measure 'Variação desde o pico' =
+			DIVIDE([Último saldo da capital] - [Pico observado], [Pico observado])
+		formatString: 0.00%
+		displayFolder: Fontes públicas
+
+	/// UC no horário • Fontes públicas
+	measure 'UC no horário' =
+			IF(HASONEVALUE('Capital'[Ordem]), MAX('Capital'[UC]))
+		formatString: #,0
+		displayFolder: Fontes públicas
+
+	/// Horários na seleção • Fontes públicas
+	measure 'Horários na seleção' =
+			COUNTROWS('Capital')
+		formatString: #,0
+		displayFolder: Fontes públicas
+
+	/// Fração dos dois bairros • Fontes públicas
+	measure 'Fração dos dois bairros' =
+			DIVIDE(MAXX(TOPN(1, 'Capital', 'Capital'[Ordem], DESC), 'Capital'[DoisBairros]), [Último saldo da capital])
+		formatString: 0.00%
+		displayFolder: Fontes públicas
+
+	partition Capital = m
+		mode: import
+		source =
+			let
+			    Arquivo = Binary.FromText(Text.Combine({
+			            "T3JkZW0sSW5zdGFudGUsTW9tZW50byxEaWEsUHJlY2lzYW8sVUMsQWNpbWEyNGgsQWNpbWE0OGgsQWNpbWE3MmgsT2NvcnJlbmNpYXMsQ29uY2Vzc2FvLERvaXNCYWlycm9zLEZvbnRlLFZlaWN1bG8sRm9udGVUb3RhbCxGb250ZUJhaXJyb3MsRm9udGVFdmVudG9zCjEsMjAyNi0xMi0yN1QwODozODowMC0wMzowMCwyNy8xMiAwODozOCwyNy8xMixQdWJsaWNhZGEsMTkzNzcsLCwsLCwsMSxDb3JyZWlvIEJyYXppbGllbnNlIC8gVHVwaSwsLAoyLDIwMjYtMTItMjdUMTE6Mzc6MDAtMDM6MDAsMjcvMTIgMTE6MzcsMjcvMTIsUHVibGljYWRhLDI1Nzk5LCwsLCwsLDIsQWfDqm5jaWEgQnJhc2lsLCwsCjMsMjAyNi0xMi0yOFQwNTozODowMC0wMzowMCwyOC8xMiAwNTozOCwyOC8xMixQdWJsaWNhZGEsMjA5MDksLCwsLCwsMjcsUmVsZXZvcywsLAo0LDIwMjYtMTItMjhUMDg6MDc6MDAtMDM6MDAsMjgvMTIgMDg6MDcsMjgvMTIsUHVibGljYWRhLDE2Mjc5LCwsLCwsLDEzLFJhZGFyIEphY2FyZXBhZ3XDoSwsLAo1LDIwMjYtMTItMjhUMDk6MDc6MDAtMDM6MDAsMjgvMTIgMDk6MDcsMjgvMTIsUHVibGljYWRhLDE1MjY1LCwsLCwsLDEzLFJhZGFyIEphY2FyZXBhZ3XDoSwsLAo2LDIwMjYtMTItMjhUMTQ6MDc6MDAtMDM6MDAsMjgvMTIgMTQ6MDcsMjgvMTIsUHVibGljYWRhLDI4MjkzLCwsLCwsLDI3LFJlbGV2b3MsLCwKNywyMDI2LTEyLTI4VDE1OjAwOjAwLTAzOjAwLDI4LzEyIDE1OjAwLDI4LzEyLEFwcm94aW1hZGEsMzQ1MjQsMjY4Niw3NTgsLCwsLDMsRm9saGEgZGUgUy5QYXVsbywsLAo4LDIwMjYtMTItMjhUMTc6Mzg6MDAtMDM6MDAsMjgvMTIgMTc6MzgsMjgvMTIsUHVibGljYWRhLDM1OTgyLCwsLCwsLDI3LFJlbGV2b3MsLCwKOSwyMDI2LTEyLTI4VDIxOjA4OjAwLTAzOjAwLDI4LzEyIDIxOjA4LDI4LzEyLFB1YmxpY2FkYSwzNzQ0OCwsLCwxNjY4LCwsNCxPIERpYSwsLDQKMTAsMjAyNi0xMi0yOFQyMTo0OTowMC0wMzowMCwyOC8xMiAyMTo0OSwyOC8xMixQdWJsaWNhZGEsMzY3MzgsLCwsLCwsNSxDb3JyZWlvIGRhIE1hbmjDoywsLAoxMSwyMDI2LTEyLTI4VDIyOjA4OjAwLTAzOjAwLDI4LzEyIDIyOjA4LDI4LzEyLFB1YmxpY2FkYSwzNTQ3OSwsLCwsLCwyNyxSZWxldm9zLCwsCjEyLDIwMjYtMTItMjlUMDU6Mzg6MDAtMDM6MDAsMjkvMTIgMDU6MzgsMjkvMTIsQXByb3hpbWFkYSwzNjAwMCwsLCwsLCwyNyxSZWxldm9zLCwsCjEzLDIwMjYtMTItMjlUMDY6MDg6MDAtMDM6MDAsMjkvMTIgMDY6MDgsMjkvMTIsUHVibGljYWRhLDM2NDg3LCwsLCw0MTI5MCwsNSxDb3JyZWlvIGRhIE1hbmjDoywyNywsCjE0LDIwMjYtMTItMjlUMDk6MDg6MDAtMDM6MDAsMjkvMTIgMDk6MDgsMjkvMTIsUHVibGljYWRhLDM4NjgwLCwxMTU0LCwsNDQxMDAsMjE3NTYsMTEsRm9saGEgZGUgUy5QYXVsbywxMSwxMSwKMTUsMjAyNi0xMi0yOVQxMDowMDowMC0wMzowMCwyOS8xMiAxMDowMCwyOS8xMixBcHJveGltYWRhLDM4NTQ4LCwxMDkzLDQ3NywsLCwyOCxCcmFzaWwgZGUgRmF0bywsLAoxNiwyMDI2LTEyLTI5VDEwOjA4OjAwLTAzOjAwLDI5LzEyIDEwOjA4LDI5LzEyLFB1YmxpY2FkYSwzODM1NCwsLCwsLCwyNyxSZWxldm9zLCwsCjE3LDIwMjYtMTItMjlUMTE6Mzg6MDAtMDM6MDAsMjkvMTIgMTE6MzgsMjkvMTIsUHVibGljYWRhLDM3MjA4LCwsLDE2NjUsNDE5MjEsMjE2MzYsMjksTyBEaWEsMjksMjksMzAK"
+			        }), BinaryEncoding.Base64),
+			    Linhas = Csv.Document(Arquivo, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Cabecalho = Table.PromoteHeaders(Linhas, [PromoteAllScalars=true]),
+			    Limpo = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+			    Tipado = Table.TransformColumnTypes(Limpo, {{"Ordem", Int64.Type}, {"Instante", type text}, {"Momento", type text}, {"Dia", type text}, {"Precisao", type text}, {"UC", Int64.Type}, {"Acima24h", Int64.Type}, {"Acima48h", Int64.Type}, {"Acima72h", Int64.Type}, {"Ocorrencias", Int64.Type}, {"Concessao", Int64.Type}, {"DoisBairros", Int64.Type}, {"Fonte", Int64.Type}, {"Veiculo", type text}, {"FonteTotal", Int64.Type}, {"FonteBairros", Int64.Type}, {"FonteEventos", Int64.Type}}, "en-US")
+			in
+			    Tipado

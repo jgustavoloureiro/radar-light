@@ -1,0 +1,38 @@
+table Hoteis
+
+	column Polo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Polo
+
+	column Ocupacao
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: none
+		sourceColumn: Ocupacao
+
+	column Fonte
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Fonte
+
+	/// Ocupação por polo • Fontes públicas
+	measure 'Ocupação por polo' =
+			SELECTEDVALUE('Hoteis'[Ocupacao])
+		formatString: 0.00%
+		displayFolder: Fontes públicas
+
+	partition Hoteis = m
+		mode: import
+		source =
+			let
+			    Arquivo = Binary.FromText(Text.Combine({
+			            "UG9sbyxPY3VwYWNhbyxGb250ZQpJcGFuZW1hIGUgTGVibG9uLDAuODMwMTk5OTk5OTk5OTk5OSwxNQpDZW50cm8sMC44MTU0LDE1CkNvcGFjYWJhbmEgZSBMZW1lLDAuODA0OSwxNQpCYXJyYSAvIFJlY3JlaW8gLyBTw6NvIENvbnJhZG8sMC43ODcwOTk5OTk5OTk5OTk5LDE1Ckdsw7NyaWEgYSBCb3RhZm9nbywwLjc4MjIsMTUK"
+			        }), BinaryEncoding.Base64),
+			    Linhas = Csv.Document(Arquivo, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Cabecalho = Table.PromoteHeaders(Linhas, [PromoteAllScalars=true]),
+			    Limpo = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+			    Tipado = Table.TransformColumnTypes(Limpo, {{"Polo", type text}, {"Ocupacao", type number}, {"Fonte", Int64.Type}}, "en-US")
+			in
+			    Tipado

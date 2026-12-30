@@ -1,0 +1,11 @@
+Codigo,Risco,Dono,Acao,Prazo,Antes,Alvo,GUT,NPR,CustoEstimado,Indicador,Meta,Evidencia
+R05,Retorno parcial invisível,Qualidade operacional,Impedir a baixa integral sem conciliação,5,20,8,125,100,9540,Baixas com saldo pendente (%),0.25,Amostra reconciliada por trecho e teste de baixa indevida bloqueado.
+R02,Serviço essencial interrompido,Centro de operação,Confirmar contingência e contato prioritário,1,15,10,100,60,3620,Minutos até a confirmação de contingência,0.2,"Registro do contato, hora, retorno e contingência validada."
+R03,Casos longos sem responsável,Supervisão de turno,Reservar capacidade para esperas longas,3,20,8,100,32,6480,Episódios acima de 24h (%),0.2,Histórico de decisões e comparação por zona com e sem reserva.
+R04,Queda após o reparo,Manutenção,Tratar a causa da reincidência,14,16,6,80,64,16200,Nova queda em 7 dias (%),0.15,"Laudo, correção executada e acompanhamento de coorte completo."
+R06,Boletim atrasado ou impreciso,Atendimento,Controlar prazos e qualidade dos avisos,4,20,6,80,48,5000,Avisos fora do prazo (%),0.3,"Trilha por canal com horário, versão, entrega e tratamento das falhas."
+R01,Sobrecarga em dias de calor,Engenharia de rede,Revisar a capacidade antes dos picos,10,20,10,75,60,12100,Falhas em dias de pico por 1.000 UC,0.15,"Lista de trechos revisada, decisão assinada e ordem de serviço vinculada."
+R08,Chuva e acesso inseguro,Segurança operacional,Validar acesso antes de deslocar,1,15,10,75,45,3400,Minutos até o replanejamento seguro,0.15,Confirmação de segurança e registro de cada replanejamento autorizado.
+R10,Dados desatualizados,Plataforma de dados,Sinalizar perda de atualização,7,12,4,64,60,8140,Minutos com defasagem não sinalizada,0.3,"Teste de indisponibilidade, retorno manual e reconciliação após recuperação."
+R07,Material indisponível,Logística,Preparar materiais para os tipos de falha mais comuns,21,12,6,48,18,8060,Segundas viagens por falta de peça (%),0.15,"Controle de disponibilidade, requisições atendidas e casos de segunda viagem."
+R09,Chamados em duplicidade,Dados e TI,Conciliar registros de um mesmo evento,30,12,6,36,27,12400,Ordens duplicadas por 100 eventos,0.2,Amostra revisada com erros de agrupamento identificados e corrigidos.

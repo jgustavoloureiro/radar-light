@@ -1,0 +1,49 @@
+table Contexto
+
+	column Referencia
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Referencia
+
+	column Indicador
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Indicador
+
+	column Valor
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: Valor
+
+	column Fonte
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Fonte
+
+	/// Índice de calor em °C • Fontes públicas
+	measure 'Índice de calor em °C' =
+			CALCULATE(MAX('Contexto'[Valor]), 'Contexto'[Indicador] = "Índice de calor (°C)")
+		formatString: 0.0
+		displayFolder: Fontes públicas
+
+	/// Reservas na virada • Fontes públicas
+	measure 'Reservas na virada' =
+			DIVIDE(CALCULATE(MAX('Contexto'[Valor]), 'Contexto'[Indicador] = "Ocupação na virada (%)"), 100)
+		formatString: 0.00%
+		displayFolder: Fontes públicas
+
+	partition Contexto = m
+		mode: import
+		source =
+			let
+			    Arquivo = Binary.FromText(Text.Combine({
+			            "UmVmZXJlbmNpYSxJbmRpY2Fkb3IsVmFsb3IsRm9udGUKMjAyNi0xMi0yNyzDjW5kaWNlIGRlIGNhbG9yICjCsEMpLDQ2LjAsMTgKMjAyNi0xMi0zMSxPY3VwYcOnw6NvIG5hIHZpcmFkYSAoJSksODguNTksMTUKMjAyNi0xMi0yOCBmaW0gZGEgdGFyZGUsQ29uY2Vzc8OjbyAoVUMpLDQzMzk2LjAsMTIK"
+			        }), BinaryEncoding.Base64),
+			    Linhas = Csv.Document(Arquivo, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Cabecalho = Table.PromoteHeaders(Linhas, [PromoteAllScalars=true]),
+			    Limpo = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+			    Tipado = Table.TransformColumnTypes(Limpo, {{"Referencia", type text}, {"Indicador", type text}, {"Valor", type number}, {"Fonte", Int64.Type}}, "en-US")
+			in
+			    Tipado

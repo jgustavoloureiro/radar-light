@@ -1,0 +1,15 @@
+{
+  "name": "Radar Energia Rio 360",
+  "dataColors": [
+    "#00867D",
+    "#004642",
+    "#9EDC16",
+    "#49BCC0",
+    "#DA8842",
+    "#5B6B8B",
+    "#9E3F50"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#003C3B",
+  "tableAccent": "#009990"
+}

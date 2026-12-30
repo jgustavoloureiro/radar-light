@@ -1,0 +1,93 @@
+table Historico
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Ano
+
+	column Participantes
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Participantes
+
+	column Light
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: Light
+
+	column EnelRJ
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: EnelRJ
+
+	column Mediana
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: Mediana
+
+	column Lugar
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Lugar
+
+	column Fonte
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Fonte
+
+	/// DGC Light • Fontes públicas
+	measure 'DGC Light' =
+			MAXX(TOPN(1, 'Historico', 'Historico'[Ano], DESC), 'Historico'[Light])
+		formatString: 0.00
+		displayFolder: Fontes públicas
+
+	/// DGC Enel RJ • Fontes públicas
+	measure 'DGC Enel RJ' =
+			MAXX(TOPN(1, 'Historico', 'Historico'[Ano], DESC), 'Historico'[EnelRJ])
+		formatString: 0.00
+		displayFolder: Fontes públicas
+
+	/// Mediana do grupo • Fontes públicas
+	measure 'Mediana do grupo' =
+			MAXX(TOPN(1, 'Historico', 'Historico'[Ano], DESC), 'Historico'[Mediana])
+		formatString: 0.00
+		displayFolder: Fontes públicas
+
+	/// Posição da Light • Fontes públicas
+	measure 'Posição da Light' =
+			MAXX(TOPN(1, 'Historico', 'Historico'[Ano], DESC), 'Historico'[Lugar])
+		formatString: #,0
+		displayFolder: Fontes públicas
+
+	/// Empresas no ano • Fontes públicas
+	measure 'Empresas no ano' =
+			MAXX(TOPN(1, 'Historico', 'Historico'[Ano], DESC), 'Historico'[Participantes])
+		formatString: #,0
+		displayFolder: Fontes públicas
+
+	/// Último ano • Fontes públicas
+	measure 'Último ano' =
+			MAXX(TOPN(1, 'Historico', 'Historico'[Ano], DESC), 'Historico'[Ano])
+		formatString: 0
+		displayFolder: Fontes públicas
+
+	partition Historico = m
+		mode: import
+		source =
+			let
+			    Arquivo = Binary.FromText(Text.Combine({
+			            "QW5vLFBhcnRpY2lwYW50ZXMsTGlnaHQsRW5lbFJKLE1lZGlhbmEsTHVnYXIsRm9udGUKMjAyMSwyOSwwLjc5LDAuODYsMC43OSwxNCwzMQoyMDIyLDI5LDAuNzcsMC44MywwLjc1LDE3LDMyCjIwMjMsMjksMC43OCwwLjgyLDAuNzcsMTcsMzMKMjAyNCwzMSwwLjgsMC44NiwwLjc0LDIxLDM0CjIwMjUsMzMsMC44NCwwLjgyLDAuNzEsMjcsMzUK"
+			        }), BinaryEncoding.Base64),
+			    Linhas = Csv.Document(Arquivo, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Cabecalho = Table.PromoteHeaders(Linhas, [PromoteAllScalars=true]),
+			    Limpo = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+			    Tipado = Table.TransformColumnTypes(Limpo, {{"Ano", Int64.Type}, {"Participantes", Int64.Type}, {"Light", type number}, {"EnelRJ", type number}, {"Mediana", type number}, {"Lugar", Int64.Type}, {"Fonte", Int64.Type}}, "en-US")
+			in
+			    Tipado

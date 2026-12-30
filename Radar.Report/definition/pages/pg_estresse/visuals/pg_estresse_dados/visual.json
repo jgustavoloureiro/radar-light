@@ -1,0 +1,210 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "pg_estresse_dados",
+  "position": {
+    "x": 236,
+    "y": 444,
+    "z": 8000,
+    "height": 215,
+    "width": 1023,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regras"
+                    }
+                  },
+                  "Property": "Estrategia"
+                }
+              },
+              "queryRef": "Regras.Estrategia",
+              "nativeQueryRef": "Estrategia"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Percentis"
+                    }
+                  },
+                  "Property": "Turnos"
+                }
+              },
+              "queryRef": "Percentis.Turnos",
+              "nativeQueryRef": "Turnos"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Percentis"
+                    }
+                  },
+                  "Property": "ImpactoP50"
+                }
+              },
+              "queryRef": "Percentis.ImpactoP50",
+              "nativeQueryRef": "ImpactoP50"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Percentis"
+                    }
+                  },
+                  "Property": "ImpactoP90"
+                }
+              },
+              "queryRef": "Percentis.ImpactoP90",
+              "nativeQueryRef": "ImpactoP90"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Percentis"
+                    }
+                  },
+                  "Property": "SaldoP90"
+                }
+              },
+              "queryRef": "Percentis.SaldoP90",
+              "nativeQueryRef": "SaldoP90"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Percentis"
+                    }
+                  },
+                  "Property": "AntigosP90"
+                }
+              },
+              "queryRef": "Percentis.AntigosP90",
+              "nativeQueryRef": "AntigosP90"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Percentis"
+                    }
+                  },
+                  "Property": "FimP90"
+                }
+              },
+              "queryRef": "Percentis.FimP90",
+              "nativeQueryRef": "FimP90"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Regras"
+                  }
+                },
+                "Property": "Estrategia"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Percentis por estratégia  •  saldo em 6 h, UC que atingem 24 h e prazo final em horas'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#004741'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

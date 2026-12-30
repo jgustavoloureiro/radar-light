@@ -1,0 +1,47 @@
+relationship 1d4520a6-1a77-55cf-9841-d5378623ab5b
+	fromColumn: Ranking.Ano
+	toColumn: Historico.Ano
+
+relationship 50e19784-018c-5261-a565-69f9526ac2f3
+	fromColumn: Cenarios.Regra
+	toColumn: Regras.Regra
+
+relationship efe01f49-2a24-5d6d-ab5b-26e9f8b0d30d
+	fromColumn: Estresse.Regra
+	toColumn: Regras.Regra
+
+relationship 5e607e2a-86cd-5bf7-85d1-241123471037
+	fromColumn: Percentis.Regra
+	toColumn: Regras.Regra
+
+relationship cdea94a2-890d-55da-8484-5e2c28e364ee
+	fromColumn: Capital.Fonte
+	toColumn: Fontes.Fonte
+
+relationship 641c4f95-42f4-558a-924e-197b108c9c0f
+	fromColumn: Concessao.Fonte
+	toColumn: Fontes.Fonte
+
+relationship a51cb6f7-f397-5e75-be1a-9765170fa5c4
+	fromColumn: Bairros.Fonte
+	toColumn: Fontes.Fonte
+
+relationship 3b0a91f9-8421-5418-a496-c0c5b3b3ee4b
+	fromColumn: Historico.Fonte
+	toColumn: Fontes.Fonte
+
+relationship cd2fd41d-a320-5e14-ab06-f5129866fac4
+	fromColumn: Clima.Fonte
+	toColumn: Fontes.Fonte
+
+relationship 2cd2ade2-9ad5-51df-a2cd-daeab1965677
+	fromColumn: Hoteis.Fonte
+	toColumn: Fontes.Fonte
+
+relationship eacddfec-7984-5fe3-819e-6f253a6d0ccb
+	fromColumn: Turismo.Fonte
+	toColumn: Fontes.Fonte
+
+relationship 041774ce-d48d-5167-afbc-e14d1db168a6
+	fromColumn: Contexto.Fonte
+	toColumn: Fontes.Fonte

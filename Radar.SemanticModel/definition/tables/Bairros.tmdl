@@ -1,0 +1,61 @@
+table Bairros
+
+	column Bairro
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Bairro
+
+	column UC
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: UC
+
+	column Origem
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Origem
+
+	column Fonte
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Fonte
+
+	/// UC na seleção • Fontes públicas
+	measure 'UC na seleção' =
+			SUM('Bairros'[UC])
+		formatString: #,0
+		displayFolder: Fontes públicas
+
+	/// Parcela da capital • Fontes públicas
+	measure 'Parcela da capital' =
+			DIVIDE([UC na seleção], CALCULATE([UC na seleção], REMOVEFILTERS('Bairros')))
+		formatString: 0.00%
+		displayFolder: Fontes públicas
+
+	/// Copa e Ipanema • Fontes públicas
+	measure 'Copa e Ipanema' =
+			CALCULATE([UC na seleção], REMOVEFILTERS('Bairros'), 'Bairros'[Bairro] IN {"Copacabana", "Ipanema"})
+		formatString: #,0
+		displayFolder: Fontes públicas
+
+	/// Fração conjunta • Fontes públicas
+	measure 'Fração conjunta' =
+			DIVIDE([Copa e Ipanema], CALCULATE([UC na seleção], REMOVEFILTERS('Bairros')))
+		formatString: 0.00%
+		displayFolder: Fontes públicas
+
+	partition Bairros = m
+		mode: import
+		source =
+			let
+			    Arquivo = Binary.FromText(Text.Combine({
+			            "QmFpcnJvLFVDLE9yaWdlbSxGb250ZQpDb3BhY2FiYW5hLDEyNTgzLEluZm9ybWFkbywxMQpJcGFuZW1hLDkxNzMsSW5mb3JtYWRvLDExCkNhbXBvIEdyYW5kZSwxNzk3LEluZm9ybWFkbywxMQpDZW50cm8sMTEwMSxJbmZvcm1hZG8sMTEKUGlsYXJlcyw2MDIsSW5mb3JtYWRvLDExCkJhbmd1LDUzNSxJbmZvcm1hZG8sMTEKRGVtYWlzIGJhaXJyb3MsMTI4ODksUG9yIGRpZmVyZW7Dp2EsMTEK"
+			        }), BinaryEncoding.Base64),
+			    Linhas = Csv.Document(Arquivo, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Cabecalho = Table.PromoteHeaders(Linhas, [PromoteAllScalars=true]),
+			    Limpo = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+			    Tipado = Table.TransformColumnTypes(Limpo, {{"Bairro", type text}, {"UC", Int64.Type}, {"Origem", type text}, {"Fonte", Int64.Type}}, "en-US")
+			in
+			    Tipado

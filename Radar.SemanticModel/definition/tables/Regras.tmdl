@@ -1,0 +1,25 @@
+table Regras
+
+	column Regra
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Regra
+
+	column Estrategia
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Estrategia
+
+	partition Regras = m
+		mode: import
+		source =
+			let
+			    Arquivo = Binary.FromText(Text.Combine({
+			            "UmVncmEsRXN0cmF0ZWdpYQp2b2x1bWUsTWFpb3Igdm9sdW1lCm1pc3RhLFJlc2VydmEgbWlzdGEKcHJvcG9zdGEsUHJpb3JpZGFkZQo="
+			        }), BinaryEncoding.Base64),
+			    Linhas = Csv.Document(Arquivo, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Cabecalho = Table.PromoteHeaders(Linhas, [PromoteAllScalars=true]),
+			    Limpo = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+			    Tipado = Table.TransformColumnTypes(Limpo, {{"Regra", type text}, {"Estrategia", type text}}, "en-US")
+			in
+			    Tipado

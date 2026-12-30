@@ -1,0 +1,224 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "pg_plano_dados",
+  "position": {
+    "x": 236,
+    "y": 444,
+    "z": 8000,
+    "height": 215,
+    "width": 1023,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Riscos"
+                    }
+                  },
+                  "Property": "Codigo"
+                }
+              },
+              "queryRef": "Riscos.Codigo",
+              "nativeQueryRef": "Codigo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Riscos"
+                    }
+                  },
+                  "Property": "Acao"
+                }
+              },
+              "queryRef": "Riscos.Acao",
+              "nativeQueryRef": "Acao"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Riscos"
+                    }
+                  },
+                  "Property": "Dono"
+                }
+              },
+              "queryRef": "Riscos.Dono",
+              "nativeQueryRef": "Dono"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Riscos"
+                    }
+                  },
+                  "Property": "Prazo"
+                }
+              },
+              "queryRef": "Riscos.Prazo",
+              "nativeQueryRef": "Prazo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Riscos"
+                    }
+                  },
+                  "Property": "Horas"
+                }
+              },
+              "queryRef": "Riscos.Horas",
+              "nativeQueryRef": "Horas"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Riscos"
+                    }
+                  },
+                  "Property": "Custo"
+                }
+              },
+              "queryRef": "Riscos.Custo",
+              "nativeQueryRef": "Custo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Riscos"
+                    }
+                  },
+                  "Property": "Meta"
+                }
+              },
+              "queryRef": "Riscos.Meta",
+              "nativeQueryRef": "Meta"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Riscos"
+                    }
+                  },
+                  "Property": "Indicador"
+                }
+              },
+              "queryRef": "Riscos.Indicador",
+              "nativeQueryRef": "Indicador"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Riscos"
+                  }
+                },
+                "Property": "Prazo"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ações propostas  •  metas de redução para o piloto'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#004741'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

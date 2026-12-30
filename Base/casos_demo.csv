@@ -1,0 +1,19 @@
+id,zona,bairro,uc,espera_h,essencial,anteriores_7d,servico_h,boletim_min,impedimento
+S01,Sul,Copacabana,1820,5,Nenhum,1,5,46,Diagnóstico pendente
+S02,Oeste,Santa Cruz,68,42,Nenhum,0,3,36,Material
+S03,Norte,Manguinhos,86,9,Saúde,3,2,20,Acesso
+S04,Oeste,Vila Valqueire,125,3,Nenhum,4,2,52,Diagnóstico pendente
+S05,Sul,Leme,427,15,Nenhum,2,3,19,Material
+S06,Norte,Benfica,40,51,Nenhum,3,2,65,Acesso
+S07,Oeste,Campo Grande,312,29,Nenhum,1,4,14,Material
+S08,Sul,Ipanema,970,6,Nenhum,0,2,31,Diagnóstico pendente
+S09,Oeste,Praça Seca,115,4,Água,1,3,12,Coordenação externa
+S10,Norte,Marechal Hermes,287,14,Nenhum,2,3,27,Material
+S11,Oeste,Recreio,59,32,Nenhum,0,2,23,Acesso
+S12,Sul,Laranjeiras,345,2,Nenhum,0,1,5,Diagnóstico pendente
+S13,Norte,Tijuca,93,20,Nenhum,1,3,42,Material
+S14,Oeste,Tanque,380,6,Nenhum,3,5,7,Coordenação externa
+S15,Sul,Leblon,95,19,Nenhum,0,2,35,Diagnóstico pendente
+S16,Norte,Bonsucesso,250,8,Nenhum,1,2,25,Material
+S17,Oeste,Bangu,204,17,Nenhum,3,2,33,Acesso
+S18,Norte,Méier,430,1,Nenhum,0,3,6,Diagnóstico pendente

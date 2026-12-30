@@ -1,0 +1,19 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "pg_resumo",
+    "pg_concessao",
+    "pg_bairros",
+    "pg_aneel",
+    "pg_calor",
+    "pg_turismo",
+    "pg_fila",
+    "pg_equipes",
+    "pg_estresse",
+    "pg_decisao",
+    "pg_riscos",
+    "pg_plano",
+    "pg_fontes"
+  ],
+  "activePageName": "pg_resumo"
+}

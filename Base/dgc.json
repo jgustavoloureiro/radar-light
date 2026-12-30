@@ -1,0 +1,1361 @@
+[
+ {
+  "ano": 2021,
+  "posicao": 1,
+  "dgc": 0.48,
+  "sigla": "COSERN",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 2,
+  "dgc": 0.56,
+  "sigla": "ETO",
+  "regiao": "NO",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 3,
+  "dgc": 0.6,
+  "sigla": "EPB",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 4,
+  "dgc": 0.62,
+  "sigla": "ESS",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 5,
+  "dgc": 0.65,
+  "sigla": "CPFL SANTA CRUZ",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 6,
+  "dgc": 0.67,
+  "sigla": "EMG",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 7,
+  "dgc": 0.7,
+  "sigla": "EDP ES",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 8,
+  "dgc": 0.71,
+  "sigla": "EQUATORIAL PA",
+  "regiao": "NO",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 9,
+  "dgc": 0.73,
+  "sigla": "EMS",
+  "regiao": "CO",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 10,
+  "dgc": 0.74,
+  "sigla": "COPEL",
+  "regiao": "SU",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 11,
+  "dgc": 0.75,
+  "sigla": "EMT",
+  "regiao": "CO",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 12,
+  "dgc": 0.76,
+  "sigla": "COELBA",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 12,
+  "dgc": 0.76,
+  "sigla": "ESE",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 14,
+  "dgc": 0.79,
+  "sigla": "EDP SP",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 14,
+  "dgc": 0.79,
+  "sigla": "ELEKTRO",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 14,
+  "dgc": 0.79,
+  "sigla": "LIGHT",
+  "regiao": "SE",
+  "light": "Sim",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 17,
+  "dgc": 0.81,
+  "sigla": "CELPE",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 17,
+  "dgc": 0.81,
+  "sigla": "RGE",
+  "regiao": "SU",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 19,
+  "dgc": 0.82,
+  "sigla": "CEMIG",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 19,
+  "dgc": 0.82,
+  "sigla": "ENEL SP",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 21,
+  "dgc": 0.84,
+  "sigla": "CPFL-PAULISTA",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 22,
+  "dgc": 0.85,
+  "sigla": "CPFL-PIRATININGA",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 23,
+  "dgc": 0.86,
+  "sigla": "ENEL RJ",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 24,
+  "dgc": 0.87,
+  "sigla": "CELESC",
+  "regiao": "SU",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 25,
+  "dgc": 0.97,
+  "sigla": "ENEL CE",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 26,
+  "dgc": 1.19,
+  "sigla": "CEB",
+  "regiao": "CO",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 27,
+  "dgc": 1.23,
+  "sigla": "ENEL GO",
+  "regiao": "CO",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 28,
+  "dgc": 1.41,
+  "sigla": "EQUATORIAL MA",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2021,
+  "posicao": 29,
+  "dgc": 1.67,
+  "sigla": "CEEE",
+  "regiao": "SU",
+  "light": "Não",
+  "fonte": 31
+ },
+ {
+  "ano": 2022,
+  "posicao": 1,
+  "dgc": 0.52,
+  "sigla": "CPFL SANTA CRUZ",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 2,
+  "dgc": 0.58,
+  "sigla": "COSERN",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 3,
+  "dgc": 0.61,
+  "sigla": "ETO",
+  "regiao": "NO",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 4,
+  "dgc": 0.62,
+  "sigla": "EQUATORIAL PA",
+  "regiao": "NO",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 5,
+  "dgc": 0.63,
+  "sigla": "EDP ES",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 5,
+  "dgc": 0.63,
+  "sigla": "EMG",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 5,
+  "dgc": 0.63,
+  "sigla": "EPB",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 8,
+  "dgc": 0.65,
+  "sigla": "ESS",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 9,
+  "dgc": 0.67,
+  "sigla": "EMT",
+  "regiao": "CO",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 10,
+  "dgc": 0.71,
+  "sigla": "CPFL PAULISTA",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 11,
+  "dgc": 0.72,
+  "sigla": "EMS",
+  "regiao": "CO",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 12,
+  "dgc": 0.74,
+  "sigla": "EDP SP",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 12,
+  "dgc": 0.74,
+  "sigla": "ESE",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 14,
+  "dgc": 0.75,
+  "sigla": "CELPE",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 14,
+  "dgc": 0.75,
+  "sigla": "CPFL PIRATININGA",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 16,
+  "dgc": 0.76,
+  "sigla": "COELBA",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 17,
+  "dgc": 0.77,
+  "sigla": "LIGHT",
+  "regiao": "SE",
+  "light": "Sim",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 18,
+  "dgc": 0.78,
+  "sigla": "ELEKTRO",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 19,
+  "dgc": 0.79,
+  "sigla": "ENEL SP",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 19,
+  "dgc": 0.79,
+  "sigla": "RGE",
+  "regiao": "SU",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 21,
+  "dgc": 0.81,
+  "sigla": "CELESC",
+  "regiao": "SU",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 22,
+  "dgc": 0.82,
+  "sigla": "COPEL",
+  "regiao": "SU",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 23,
+  "dgc": 0.83,
+  "sigla": "CEMIG",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 23,
+  "dgc": 0.83,
+  "sigla": "ENEL CE",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 23,
+  "dgc": 0.83,
+  "sigla": "ENEL RJ",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 26,
+  "dgc": 0.93,
+  "sigla": "NEOENERGIA BRASÍLIA",
+  "regiao": "CO",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 27,
+  "dgc": 1.1,
+  "sigla": "EQUATORIAL GO",
+  "regiao": "CO",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 28,
+  "dgc": 1.26,
+  "sigla": "EQUATORIAL MA",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2022,
+  "posicao": 29,
+  "dgc": 1.57,
+  "sigla": "CEEE",
+  "regiao": "SU",
+  "light": "Não",
+  "fonte": 32
+ },
+ {
+  "ano": 2023,
+  "posicao": 1,
+  "dgc": 0.56,
+  "sigla": "CPFL SANTA CRUZ",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 2,
+  "dgc": 0.6,
+  "sigla": "EQUATORIAL PA",
+  "regiao": "NO",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 3,
+  "dgc": 0.62,
+  "sigla": "COSERN",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 3,
+  "dgc": 0.62,
+  "sigla": "ESS",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 5,
+  "dgc": 0.64,
+  "sigla": "ETO",
+  "regiao": "NO",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 5,
+  "dgc": 0.64,
+  "sigla": "EDP ES",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 5,
+  "dgc": 0.64,
+  "sigla": "EPB",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 8,
+  "dgc": 0.68,
+  "sigla": "EMR",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 9,
+  "dgc": 0.69,
+  "sigla": "CPFL PIRATININGA",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 9,
+  "dgc": 0.69,
+  "sigla": "RGE",
+  "regiao": "SU",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 11,
+  "dgc": 0.7,
+  "sigla": "EMT",
+  "regiao": "CO",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 12,
+  "dgc": 0.71,
+  "sigla": "EDP SP",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 13,
+  "dgc": 0.72,
+  "sigla": "CPFL PAULISTA",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 13,
+  "dgc": 0.72,
+  "sigla": "EMS",
+  "regiao": "CO",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 15,
+  "dgc": 0.77,
+  "sigla": "ESE",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 15,
+  "dgc": 0.77,
+  "sigla": "COELBA",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 17,
+  "dgc": 0.78,
+  "sigla": "LIGHT",
+  "regiao": "SE",
+  "light": "Sim",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 18,
+  "dgc": 0.8,
+  "sigla": "CELPE",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 18,
+  "dgc": 0.8,
+  "sigla": "ELEKTRO",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 18,
+  "dgc": 0.8,
+  "sigla": "ENEL CE",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 21,
+  "dgc": 0.82,
+  "sigla": "ENEL SP",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 21,
+  "dgc": 0.82,
+  "sigla": "ENEL RJ",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 21,
+  "dgc": 0.82,
+  "sigla": "EQUATORIAL MA",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 24,
+  "dgc": 0.83,
+  "sigla": "CELESC",
+  "regiao": "SU",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 25,
+  "dgc": 0.86,
+  "sigla": "COPEL",
+  "regiao": "SU",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 26,
+  "dgc": 0.91,
+  "sigla": "CEMIG",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 27,
+  "dgc": 0.96,
+  "sigla": "NEOENERGIA BRASÍLIA",
+  "regiao": "CO",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 28,
+  "dgc": 1.63,
+  "sigla": "CEEE",
+  "regiao": "SU",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2023,
+  "posicao": 29,
+  "dgc": 1.66,
+  "sigla": "EQUATORIAL GO",
+  "regiao": "CO",
+  "light": "Não",
+  "fonte": 33
+ },
+ {
+  "ano": 2024,
+  "posicao": 1,
+  "dgc": 0.58,
+  "sigla": "CPFL SANTA CRUZ",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 2,
+  "dgc": 0.62,
+  "sigla": "EPB",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 2,
+  "dgc": 0.62,
+  "sigla": "ERO",
+  "regiao": "NO",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 4,
+  "dgc": 0.63,
+  "sigla": "NEOENERGIA COSERN",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 5,
+  "dgc": 0.64,
+  "sigla": "ESS",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 6,
+  "dgc": 0.67,
+  "sigla": "CPFL PAULISTA",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 6,
+  "dgc": 0.67,
+  "sigla": "EDP ES",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 6,
+  "dgc": 0.67,
+  "sigla": "EQUATORIAL PA",
+  "regiao": "NO",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 6,
+  "dgc": 0.67,
+  "sigla": "ETO",
+  "regiao": "NO",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 10,
+  "dgc": 0.68,
+  "sigla": "EMT",
+  "regiao": "CO",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 11,
+  "dgc": 0.69,
+  "sigla": "CPFL PIRATININGA",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 11,
+  "dgc": 0.69,
+  "sigla": "EMR",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 13,
+  "dgc": 0.71,
+  "sigla": "NEOENERGIA COELBA",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 14,
+  "dgc": 0.72,
+  "sigla": "NEOENERGIA ELEKTRO",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 15,
+  "dgc": 0.74,
+  "sigla": "EDP SP",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 15,
+  "dgc": 0.74,
+  "sigla": "EMS",
+  "regiao": "CO",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 15,
+  "dgc": 0.74,
+  "sigla": "RGE",
+  "regiao": "SU",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 18,
+  "dgc": 0.75,
+  "sigla": "ESE",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 18,
+  "dgc": 0.75,
+  "sigla": "NEOENERGIA BRASÍLIA",
+  "regiao": "CO",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 20,
+  "dgc": 0.77,
+  "sigla": "NEOENERGIA PERNAMBUCO",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 21,
+  "dgc": 0.8,
+  "sigla": "ENEL SP",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 21,
+  "dgc": 0.8,
+  "sigla": "EQUATORIAL PI",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 21,
+  "dgc": 0.8,
+  "sigla": "LIGHT SESA",
+  "regiao": "SE",
+  "light": "Sim",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 24,
+  "dgc": 0.82,
+  "sigla": "ENEL CE",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 24,
+  "dgc": 0.82,
+  "sigla": "EQUATORIAL MA",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 26,
+  "dgc": 0.85,
+  "sigla": "CELESC",
+  "regiao": "SU",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 27,
+  "dgc": 0.86,
+  "sigla": "ENEL RJ",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 28,
+  "dgc": 0.91,
+  "sigla": "CEMIG",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 29,
+  "dgc": 0.92,
+  "sigla": "COPEL",
+  "regiao": "SU",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 30,
+  "dgc": 1.19,
+  "sigla": "EQUATORIAL GO",
+  "regiao": "CO",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2024,
+  "posicao": 31,
+  "dgc": 1.76,
+  "sigla": "CEEE",
+  "regiao": "SU",
+  "light": "Não",
+  "fonte": 34
+ },
+ {
+  "ano": 2025,
+  "posicao": 1,
+  "dgc": 0.54,
+  "sigla": "CPFL SANTA CRUZ",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 2,
+  "dgc": 0.56,
+  "sigla": "NEOENERGIA COSERN",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 3,
+  "dgc": 0.59,
+  "sigla": "EQUATORIAL PA",
+  "regiao": "NO",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 4,
+  "dgc": 0.6,
+  "sigla": "CPFL PIRATININGA",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 5,
+  "dgc": 0.63,
+  "sigla": "ENERGISA PB",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 6,
+  "dgc": 0.64,
+  "sigla": "ENERGISA RO",
+  "regiao": "NO",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 7,
+  "dgc": 0.65,
+  "sigla": "CPFL PAULISTA",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 8,
+  "dgc": 0.69,
+  "sigla": "ENERGISA SUL SUDESTE",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 8,
+  "dgc": 0.69,
+  "sigla": "ENERGISA TO",
+  "regiao": "NO",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 8,
+  "dgc": 0.69,
+  "sigla": "NEOENERGIA COELBA",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 11,
+  "dgc": 0.7,
+  "sigla": "EDP ES",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 11,
+  "dgc": 0.7,
+  "sigla": "ENERGISA MINAS RIO",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 11,
+  "dgc": 0.7,
+  "sigla": "ENERGISA MT",
+  "regiao": "CO",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 11,
+  "dgc": 0.7,
+  "sigla": "EQUATORIAL AL",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 11,
+  "dgc": 0.7,
+  "sigla": "NEOENERGIA ELEKTRO",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 16,
+  "dgc": 0.71,
+  "sigla": "EDP SP",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 16,
+  "dgc": 0.71,
+  "sigla": "EQUATORIAL PI",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 18,
+  "dgc": 0.74,
+  "sigla": "AMAZONAS ENERGIA",
+  "regiao": "NO",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 18,
+  "dgc": 0.74,
+  "sigla": "ENERGISA SE",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 20,
+  "dgc": 0.75,
+  "sigla": "RGE",
+  "regiao": "SU",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 21,
+  "dgc": 0.76,
+  "sigla": "NEOENERGIA PERNAMBUCO",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 22,
+  "dgc": 0.8,
+  "sigla": "ENERGISA MS",
+  "regiao": "CO",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 23,
+  "dgc": 0.82,
+  "sigla": "ENEL CE",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 23,
+  "dgc": 0.82,
+  "sigla": "ENEL RJ",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 25,
+  "dgc": 0.83,
+  "sigla": "CELESC",
+  "regiao": "SU",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 25,
+  "dgc": 0.83,
+  "sigla": "NEOENERGIA BRASÍLIA",
+  "regiao": "CO",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 27,
+  "dgc": 0.84,
+  "sigla": "COPEL",
+  "regiao": "SU",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 27,
+  "dgc": 0.84,
+  "sigla": "LIGHT SESA",
+  "regiao": "SE",
+  "light": "Sim",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 29,
+  "dgc": 0.86,
+  "sigla": "EQUATORIAL MA",
+  "regiao": "NE",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 30,
+  "dgc": 0.9,
+  "sigla": "ENEL SP",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 31,
+  "dgc": 0.91,
+  "sigla": "CEMIG",
+  "regiao": "SE",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 32,
+  "dgc": 0.96,
+  "sigla": "EQUATORIAL GO",
+  "regiao": "CO",
+  "light": "Não",
+  "fonte": 35
+ },
+ {
+  "ano": 2025,
+  "posicao": 33,
+  "dgc": 0.98,
+  "sigla": "EQUATORIAL CEEE",
+  "regiao": "SU",
+  "light": "Não",
+  "fonte": 35
+ }
+]

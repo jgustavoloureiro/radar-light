@@ -1,0 +1,238 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "pg_riscos_dados",
+  "position": {
+    "x": 236,
+    "y": 444,
+    "z": 8000,
+    "height": 215,
+    "width": 1023,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Riscos"
+                    }
+                  },
+                  "Property": "Codigo"
+                }
+              },
+              "queryRef": "Riscos.Codigo",
+              "nativeQueryRef": "Codigo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Riscos"
+                    }
+                  },
+                  "Property": "Risco"
+                }
+              },
+              "queryRef": "Riscos.Risco",
+              "nativeQueryRef": "Risco"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Riscos"
+                    }
+                  },
+                  "Property": "P"
+                }
+              },
+              "queryRef": "Riscos.P",
+              "nativeQueryRef": "P"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Riscos"
+                    }
+                  },
+                  "Property": "I"
+                }
+              },
+              "queryRef": "Riscos.I",
+              "nativeQueryRef": "I"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Riscos"
+                    }
+                  },
+                  "Property": "Exposicao"
+                }
+              },
+              "queryRef": "Riscos.Exposicao",
+              "nativeQueryRef": "Exposicao"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Riscos"
+                    }
+                  },
+                  "Property": "Residual"
+                }
+              },
+              "queryRef": "Riscos.Residual",
+              "nativeQueryRef": "Residual"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Riscos"
+                    }
+                  },
+                  "Property": "GUT"
+                }
+              },
+              "queryRef": "Riscos.GUT",
+              "nativeQueryRef": "GUT"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Riscos"
+                    }
+                  },
+                  "Property": "NPR"
+                }
+              },
+              "queryRef": "Riscos.NPR",
+              "nativeQueryRef": "NPR"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Riscos"
+                    }
+                  },
+                  "Property": "Dono"
+                }
+              },
+              "queryRef": "Riscos.Dono",
+              "nativeQueryRef": "Dono"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Riscos"
+                  }
+                },
+                "Property": "GUT"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'GUT prioriza a urgência de intervenção. O NPR inclui impacto, ocorrência e detecção.'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#004741'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

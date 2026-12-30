@@ -1,0 +1,19 @@
+Codigo,Zona,Bairro,UC,Espera,Essencial,Repeticoes,Duracao,MinAviso,Impedimento,Prioridade,Impacto
+S03,Norte,Manguinhos,86,9,Saúde,3,2,20,Acesso,P0,774
+S09,Oeste,Praça Seca,115,4,Água,1,3,12,Coordenação externa,P0,460
+S06,Norte,Benfica,40,51,Nenhum,3,2,65,Acesso,P1,2040
+S02,Oeste,Santa Cruz,68,42,Nenhum,0,3,36,Material,P1,2856
+S11,Oeste,Recreio,59,32,Nenhum,0,2,23,Acesso,P1,1888
+S07,Oeste,Campo Grande,312,29,Nenhum,1,4,14,Material,P1,9048
+S05,Sul,Leme,427,15,Nenhum,2,3,19,Material,P2,6405
+S17,Oeste,Bangu,204,17,Nenhum,3,2,33,Acesso,P2,3468
+S10,Norte,Marechal Hermes,287,14,Nenhum,2,3,27,Material,P2,4018
+S14,Oeste,Tanque,380,6,Nenhum,3,5,7,Coordenação externa,P2,2280
+S04,Oeste,Vila Valqueire,125,3,Nenhum,4,2,52,Diagnóstico pendente,P2,375
+S08,Sul,Ipanema,970,6,Nenhum,0,2,31,Diagnóstico pendente,P3,5820
+S01,Sul,Copacabana,1820,5,Nenhum,1,5,46,Diagnóstico pendente,P3,9100
+S12,Sul,Laranjeiras,345,2,Nenhum,0,1,5,Diagnóstico pendente,P3,690
+S18,Norte,Méier,430,1,Nenhum,0,3,6,Diagnóstico pendente,P3,430
+S16,Norte,Bonsucesso,250,8,Nenhum,1,2,25,Material,P3,2000
+S15,Sul,Leblon,95,19,Nenhum,0,2,35,Diagnóstico pendente,P3,1805
+S13,Norte,Tijuca,93,20,Nenhum,1,3,42,Material,P3,1860

@@ -1,0 +1,75 @@
+table Teste
+
+	column Margem
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: none
+		sourceColumn: Margem
+
+	column Pares
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Pares
+
+	column Dentro
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Dentro
+
+	column MenorSaldo
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: MenorSaldo
+
+	column SemPiora24h
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: SemPiora24h
+
+	column Aprovacoes
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Aprovacoes
+
+	column Taxa
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: none
+		sourceColumn: Taxa
+
+	/// Margem em análise • Simulação
+	measure 'Margem em análise' =
+			SELECTEDVALUE('Teste'[Margem], 0.02)
+		formatString: 0.00%
+		displayFolder: Simulação
+
+	/// Aprovações da reserva • Simulação
+	measure 'Aprovações da reserva' =
+			VAR Corte = [Margem em análise] RETURN COUNTROWS(FILTER('Pares', 'Pares'[Reducao6h] > 0 && 'Pares'[Reducao24h] >= 0 && 'Pares'[Variacao] <= Corte)) + 0
+		formatString: #,0
+		displayFolder: Simulação
+
+	/// Taxa de aprovação • Simulação
+	measure 'Taxa de aprovação' =
+			DIVIDE([Aprovações da reserva], COUNTROWS('Pares'))
+		formatString: 0.00%
+		displayFolder: Simulação
+
+	partition Teste = m
+		mode: import
+		source =
+			let
+			    Arquivo = Binary.FromText(Text.Combine({
+			            "TWFyZ2VtLFBhcmVzLERlbnRybyxNZW5vclNhbGRvLFNlbVBpb3JhMjRoLEFwcm92YWNvZXMsVGF4YQowLjAsMzAwLDEyLDE3MSwyMTAsMywwLjAxCjAuMDEsMzAwLDMxLDE3MSwyMTAsMTQsMC4wNDY2NjY2NjY2NjY2NjY2NwowLjAyLDMwMCw3MSwxNzEsMjEwLDMzLDAuMTEKMC4wMywzMDAsMTMxLDE3MSwyMTAsNjIsMC4yMDY2NjY2NjY2NjY2NjY2NwowLjA1LDMwMCwyNDksMTcxLDIxMCwxMDQsMC4zNDY2NjY2NjY2NjY2NjY3CjAuMSwzMDAsMzAwLDE3MSwyMTAsMTIyLDAuNDA2NjY2NjY2NjY2NjY2Nwo="
+			        }), BinaryEncoding.Base64),
+			    Linhas = Csv.Document(Arquivo, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Cabecalho = Table.PromoteHeaders(Linhas, [PromoteAllScalars=true]),
+			    Limpo = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+			    Tipado = Table.TransformColumnTypes(Limpo, {{"Margem", type number}, {"Pares", Int64.Type}, {"Dentro", Int64.Type}, {"MenorSaldo", Int64.Type}, {"SemPiora24h", Int64.Type}, {"Aprovacoes", Int64.Type}, {"Taxa", type number}}, "en-US")
+			in
+			    Tipado

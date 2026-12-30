@@ -1,0 +1,13 @@
+referencia,variavel,valor,unidade,tipo,fonte
+2026-12-25,maxima,38.8,°C,observacao,16
+2026-12-26,maxima,40,°C,observacao,17
+2026-12-27,maxima,38.7,°C,observacao,18
+2026-12-28,maxima,33.8,°C,observacao,19
+2026-12-29,maxima,37,°C,previsao,20
+2026-12-30/31,maxima,40,°C,previsao,21
+2026-12-27,indice_calor_maximo,46,°C,observacao,18
+2025-2026,turistas,979100,visitantes,estimativa_historica,14
+2026-2027,turistas,1055000,visitantes,projecao_periodo_ampliado,14
+2026-12-31,ocupacao_hoteleira,88.59,%,reservas_reportadas,15
+2026-12-28 fim da tarde,concessao_light,43396,UC,relato_imprensa,12
+2026-12-29T09:08:00-03:00,concessao_light,44100,UC,relato_imprensa,11
